@@ -9,19 +9,19 @@ El enunciado del laboratorio se encuentra en [este link](https://docs.google.com
 Pueden usar esta checklist para indicar el avance.
 
 ## Verificación de que pueden hacer las cosas.
-- [ ] Java 17 instalado. Deben poder compilar con `make` y correr con `make run` para obtener el mensaje de ayuda del programa.
+- [~] Java 17 instalado. Deben poder compilar con `make` y correr con `make run` para obtener el mensaje de ayuda del programa.
 
 ## 1.1. Interfaz de usuario
-- [ ] Estructurar opciones
-- [ ] Construir el objeto de clase `Config`
+- [~] Estructurar opciones
+- [~] Construir el objeto de clase `Config`
 
 ## 1.2. FeedParser
-- [ ] `class Article`
-    - [ ] Atributos
-    - [ ] Constructor
-    - [ ] Método `print`
-    - [ ] _Accessors_
-- [ ] `parseXML`
+- [$] `class Article`
+    - [$] Atributos
+    - [$] Constructor
+    - [$] Método `print`
+    - [$] _Accessors_
+- [$] `parseXML`
 
 ## 1.3. Entidades nombradas
 - [ ] Pensar estructura y validarla con el docente

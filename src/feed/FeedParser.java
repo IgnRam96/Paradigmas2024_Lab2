@@ -26,7 +26,9 @@ public class FeedParser {
         try {
             DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
             DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
-            Document doc = dBuilder.parse(xmlData.trim());
+            StringReader reader = new StringReader(xmlData.trim());
+            InputSource inputSource = new InputSource(reader);
+            Document doc = dBuilder.parse(inputSource);
             doc.getDocumentElement().normalize();
 
             NodeList nList = doc.getElementsByTagName("item"); // Asume que "item" es el tag que contiene los artículos
@@ -58,8 +60,10 @@ public class FeedParser {
 
         connection.setRequestMethod("GET");
         connection.setRequestProperty("Content-Type", "application/json");
-        // TODO: Cambiar el user-agent al nombre de su grupo. 
+        
         // Si todos los grupos usan el mismo user-agent, el servidor puede bloquear las solicitudes.
+        //connection.setRequestProperty("User-agent", "lab_paradigmas");
+        // Si es pagina 12 usar el de arriba
         connection.setRequestProperty("Grupo29", "lab_paradigmas");
         connection.setConnectTimeout(5000);
         connection.setReadTimeout(5000);

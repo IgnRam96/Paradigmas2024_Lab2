@@ -26,7 +26,6 @@ public class App {
         run(config, feedsDataArray);
     }
 
-    // TODO: Change the signature of this function if needed
     private static void run(Config config, List<FeedsData> feedsDataArray) {
 
         if (feedsDataArray == null || feedsDataArray.size() == 0) {
@@ -37,9 +36,27 @@ public class App {
         List<Article> allArticles = new ArrayList<>();
         if (config.getPrintFeed()) {
             System.out.println("Printing feed(s) ");
-            // TODO: Print the fetched feed
+            Boolean found = false;
+            for (FeedsData feedData : feedsDataArray){
+                if (feedData.getLabel().equals(config.getFeedKey())) {
+                    System.out.println("Fetching feed " + feedData.getLabel());
+                    try {
+                        String feedXML = feed.FeedParser.fetchFeed(feedData.getUrl());
+                        List<Article> articles = feed.FeedParser.parseXML(feedXML);
+                        allArticles.addAll(articles);
+                        found = true;
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+            if (!found) {
+                System.out.println("Feed key not found");
+            }
+            for(Article article : allArticles){
+                article.print();
+            }
         }
-
         if (config.getComputeNamedEntities()) {
             // TODO: complete the message with the selected heuristic name
             System.out.println("Computing named entities using ");

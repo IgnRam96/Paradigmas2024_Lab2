@@ -43,9 +43,10 @@ public class UserInterface {
 
         Boolean printFeed = optionDict.containsKey("-pf");
         Boolean computeNamedEntities = optionDict.containsKey("-ne");
-        // TODO: use value for heuristic config
+        String heuristic = optionDict.get("-ne");
         String feedKey = optionDict.get("-f");
+        String statsFormat = optionDict.get("-sf"); //Posible error.
 
-        return new Config(printFeed, computeNamedEntities, feedKey);
+        return new Config(printFeed, computeNamedEntities, heuristic, feedKey, statsFormat);
     }
 }
