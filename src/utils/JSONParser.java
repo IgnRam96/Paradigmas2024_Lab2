@@ -8,7 +8,7 @@ import java.util.List;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-
+    
 public class JSONParser {
 
     static public List<FeedsData> parseJsonFeedsData(String jsonFilePath) throws IOException {
