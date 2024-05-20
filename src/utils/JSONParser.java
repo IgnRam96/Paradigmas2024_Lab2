@@ -24,6 +24,5 @@ public class JSONParser {
             feedsList.add(new FeedsData(label, url, type));
         }
         return feedsList;
-    }
-
+    }   
 }
