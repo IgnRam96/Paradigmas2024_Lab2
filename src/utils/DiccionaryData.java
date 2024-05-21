@@ -9,7 +9,7 @@ public class DiccionaryData {
     private List<String> topics;
     private List<String> keywords;
 
-    public DiccionaryData(String label, String url, List<String> topics, List<String> keywords) {
+    public DiccionaryData(String label, String category, List<String> topics, List<String> keywords) {
         this.label = label;
         this.category = category;
         this.topics = new ArrayList<String>(topics);

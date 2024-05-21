@@ -8,6 +8,12 @@ import utils.FeedsData;
 import utils.DiccionaryData;
 import utils.JSONParser;
 import utils.UserInterface;
+import namedEntities.heuristics.CapitalizedWordHeuristic;
+import namedEntities.NamedEntity;
+import namedEntities.PERSON;
+import namedEntities.LOCATION;
+import namedEntities.ORGANIZATION;
+import namedEntities.OTHER;
 
 public class App {
 
@@ -27,6 +33,40 @@ public class App {
         run(config, feedsDataArray);
     }
 
+    // private static Boolean existsInEN(String name, String category, List<NamedEntity> entidadesNombradas){
+    //     for(NamedEntity entidadNombrada : entidadesNombradas){
+    //         if(category.equals())
+    //     }
+    //     switch(category){
+    //         case PERSON:
+    //             PERSON newNamedEntity = new PERSON(dictionaryEntry.getLabel(), dictionaryEntry.getTopics());
+    //             break;
+    //         case LOCATION:
+    //             LOCATION newNamedEntity = new LOCATION(dictionaryEntry.getLabel() ,dictionaryEntry.getTopics());
+    //             break;
+    //         case ORGANIZATION:
+    //             ORGANIZATION newNamedEntity = new ORGANIZATION(dictionaryEntry.getLabel(), dictionaryEntry.getTopics());
+    //             break;
+    //         default:
+    //             OTHER newNamedEntity = new OTHER(dictionaryEntry.getLabel(), dictionaryEntry.getTopics());
+    //             break;
+    //     }  
+    // }
+
+    private static void addOrIncrease(NamedEntity newNamedEntity,List<NamedEntity> entidadesNombradas){
+        Boolean found = false;
+        for(NamedEntity entidadNombrada : entidadesNombradas) {
+            if(newNamedEntity.equals(entidadNombrada)){
+                entidadNombrada.addAmount();
+                found = true;
+                break;
+            } 
+        }
+        if(!found){
+           entidadesNombradas.add(newNamedEntity); 
+        }
+    }
+
     private static void run(Config config, List<FeedsData> feedsDataArray) {
 
         if (feedsDataArray == null || feedsDataArray.size() == 0) {
@@ -35,51 +75,89 @@ public class App {
         }
 
         List<Article> allArticles = new ArrayList<>();
-        if (config.getPrintFeed()) {
-            System.out.println("Printing feed(s) ");
-            Boolean found = false;
-            for (FeedsData feedData : feedsDataArray){
-                if (feedData.getLabel().equals(config.getFeedKey())) {
+        System.out.println("Printing feed(s) ");
+        Boolean found = false;
+        for (FeedsData feedData : feedsDataArray){
+            if (feedData.getLabel().equals(config.getFeedKey())) {
                     System.out.println("Fetching feed " + feedData.getLabel());
-                    try {
-                        String feedXML = feed.FeedParser.fetchFeed(feedData.getUrl());
-                        List<Article> articles = feed.FeedParser.parseXML(feedXML);
-                        allArticles.addAll(articles);
-                        found = true;
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
+                try {
+                    String feedXML = feed.FeedParser.fetchFeed(feedData.getUrl());
+                    List<Article> articles = feed.FeedParser.parseXML(feedXML);
+                    allArticles.addAll(articles);
+                    found = true;
+                } catch (Exception e) {
+                    e.printStackTrace();
                 }
             }
-            if (!found) {
-                System.out.println("Feed key not found");
-            }
+        }
+        if (!found) {
+            System.out.println("Feed key not found");
+        }
+        if (config.getPrintFeed()) {
             for(Article article : allArticles){
                 article.print();
             }
         }
+
         if (config.getComputeNamedEntities()) {
             // TODO: complete the message with the selected heuristic name
             if(config.getHeuristic().equals("CapitalizedWordHeuristic")) {
                 System.out.println("Computing named entities using " + config.getHeuristic());
             } 
             // TODO: compute named entities using the selected heuristic
-            // List<String> candidatos = new ArrayList<String>();
-            // for(Article article : allArticles){
-            //     String Concatenado = article.getTitle() + article.getDescription();
-            //     candidatos = CapitalizedWordHeuristic(Concatenado);
-            // }
+            List<String> candidatos = new ArrayList<String>();
+            for(Article article : allArticles){
+                String Concatenado = article.getTitle() + article.getDescription();
+                CapitalizedWordHeuristic capitalizedWordHeuristic = new CapitalizedWordHeuristic();
+                List<String> heuristica = capitalizedWordHeuristic.extractCandidates(Concatenado);
+                candidatos.addAll(heuristica);
+            }
+
+            List<DiccionaryData> diccionaryList = new ArrayList<DiccionaryData>();
             try {
-                List<DiccionaryData> diccionaryList = JSONParser.parseJsonDiccionaryData("src/data/dictionary.json");
+                diccionaryList = JSONParser.parseJsonDiccionaryData("src/data/dictionary.json");
             } catch (Exception e) {
                 e.printStackTrace();
             }
 
-            // List<namedEntities>
-            // for(String candidato : candidatos){
-                
-            // }
+            List<NamedEntity> entidadesNombradas = new ArrayList<NamedEntity>();
+            // Boolean found = false;
+            for(String candidato : candidatos){
+                for(DiccionaryData dictionaryEntry : diccionaryList){
+                    List<String> keywords = dictionaryEntry.getKeywords();
+                    for(String keyword : keywords){
+                        if(candidato.equals(keyword)){
+                            List<String> topics = new ArrayList<String>();
+                            if(dictionaryEntry.getTopics().equals(null)){
+                                topics.add("OTHER");
+                            } else {
+                                topics = dictionaryEntry.getTopics();
+                            }
 
+                            switch(dictionaryEntry.getCategory()){
+                                case "PERSON":
+                                    PERSON newNamedEntity = new PERSON(dictionaryEntry.getLabel(), topics);
+                                    addOrIncrease(newNamedEntity,entidadesNombradas);
+                                    break;
+                                case "LOCATION":
+                                    LOCATION newNamedEntity1 = new LOCATION(dictionaryEntry.getLabel() ,topics);
+                                    addOrIncrease(newNamedEntity1,entidadesNombradas);
+                                    break;
+                                case "ORGANIZATION":
+                                    ORGANIZATION newNamedEntity2 = new ORGANIZATION(dictionaryEntry.getLabel(), topics);
+                                    addOrIncrease(newNamedEntity2,entidadesNombradas);
+                                    break;
+                                default:
+                                    OTHER newNamedEntity3 = new OTHER(dictionaryEntry.getLabel(), topics);
+                                    addOrIncrease(newNamedEntity3,entidadesNombradas);
+                                    break;
+                            }   
+                        }
+                    }
+                }
+            }
+            System.out.println("-".repeat(80));
+            System.out.println(entidadesNombradas);
             // TODO: Print stats
             System.out.println("\nStats: ");
             System.out.println("-".repeat(80));
