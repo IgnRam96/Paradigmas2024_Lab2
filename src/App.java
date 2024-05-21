@@ -5,6 +5,7 @@ import java.util.List;
 import feed.Article;
 import utils.Config;
 import utils.FeedsData;
+import utils.DiccionaryData;
 import utils.JSONParser;
 import utils.UserInterface;
 
@@ -59,9 +60,25 @@ public class App {
         }
         if (config.getComputeNamedEntities()) {
             // TODO: complete the message with the selected heuristic name
-            System.out.println("Computing named entities using ");
-
+            if(config.getHeuristic().equals("CapitalizedWordHeuristic")) {
+                System.out.println("Computing named entities using " + config.getHeuristic());
+            } 
             // TODO: compute named entities using the selected heuristic
+            // List<String> candidatos = new ArrayList<String>();
+            // for(Article article : allArticles){
+            //     String Concatenado = article.getTitle() + article.getDescription();
+            //     candidatos = CapitalizedWordHeuristic(Concatenado);
+            // }
+            try {
+                List<DiccionaryData> diccionaryList = JSONParser.parseJsonDiccionaryData("src/data/dictionary.json");
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            // List<namedEntities>
+            // for(String candidato : candidatos){
+                
+            // }
 
             // TODO: Print stats
             System.out.println("\nStats: ");

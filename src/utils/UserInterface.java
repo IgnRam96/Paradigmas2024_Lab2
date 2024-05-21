@@ -47,6 +47,6 @@ public class UserInterface {
         String feedKey = optionDict.get("-f");
         String statsFormat = optionDict.get("-sf"); //Posible error.
 
-        return new Config(printFeed, computeNamedEntities, heuristic, feedKey, statsFormat);
+        return new Config(printFeed, computeNamedEntities, feedKey, heuristic, statsFormat);
     }
 }
