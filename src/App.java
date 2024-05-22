@@ -1,6 +1,7 @@
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
 
 import feed.Article;
 import utils.Config;
@@ -10,6 +11,7 @@ import utils.JSONParser;
 import utils.UserInterface;
 import namedEntities.heuristics.CapitalizedWordHeuristic;
 import namedEntities.NamedEntity;
+import namedEntities.UtilsNamedEntities;
 import namedEntities.PERSON;
 import namedEntities.LOCATION;
 import namedEntities.ORGANIZATION;
@@ -142,7 +144,33 @@ public class App {
             // TODO: Print stats
             System.out.println("-".repeat(80));
             System.out.println("\nStats: \n");
+
+            UtilsNamedEntities utilsNE = new UtilsNamedEntities();
+            HashMap<String,List<NamedEntity>> categorias = new HashMap<String,List<NamedEntity>>();
+            
+            for (String cat : utilsNE.getCategories()){
+                List<NamedEntity> list = new ArrayList<NamedEntity>();
+                categorias.put(cat, list);
+            }
+            
             for(NamedEntity entidadNombrada : entidadesNombradas){
+                switch(entidadNombrada.getClass().getSimpleName()){
+                    case "PERSON":
+                        categorias.get("PERSON").add(entidadNombrada);
+                        break;
+                    case "LOCATION":
+                        categorias.get("LOCATION").add(entidadNombrada);
+                        break;
+                    case "ORGANIZATION":
+                        categorias.get("ORGANIZATION").add(entidadNombrada);
+                        break;
+                    default:
+                        categorias.get("OTHER").add(entidadNombrada);
+                        break;
+                }
+            }
+            System.out.println("Category: PERSON");
+            for(NamedEntity entidadNombrada : categorias.get("PERSON")){
                 entidadNombrada.print();
             }
             

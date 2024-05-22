@@ -8,7 +8,7 @@ import java.util.List;
 public class NamedEntity {
     private List<String> Topic;
     protected Integer amount;
-
+    
     public NamedEntity(List<String> List) {
         Topic = new ArrayList<String>();
         Topic.addAll(List);
