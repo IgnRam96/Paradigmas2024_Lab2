@@ -138,10 +138,14 @@ public class App {
                     }
                 }
             }
-            System.out.println("-".repeat(80));
-            System.out.println(entidadesNombradas);
+
             // TODO: Print stats
-            System.out.println("\nStats: ");
+            System.out.println("-".repeat(80));
+            System.out.println("\nStats: \n");
+            for(NamedEntity entidadNombrada : entidadesNombradas){
+                entidadNombrada.print();
+            }
+            
             System.out.println("-".repeat(80));
         }
     }

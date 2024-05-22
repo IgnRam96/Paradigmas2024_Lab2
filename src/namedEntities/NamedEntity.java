@@ -7,7 +7,7 @@ import java.util.List;
 
 public class NamedEntity {
     private List<String> Topic;
-    private Integer amount;
+    protected Integer amount;
 
     public NamedEntity(List<String> List) {
         Topic = new ArrayList<String>();
@@ -25,5 +25,9 @@ public class NamedEntity {
 
     public List<String> getTopic() {
         return Topic;
+    }
+
+    public void print(){
+        System.out.println(amount);
     }
 }
