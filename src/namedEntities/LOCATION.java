@@ -3,17 +3,18 @@ package namedEntities;
 import java.util.List;
 
 public class LOCATION extends NamedEntity{
-    // private String place;
+    private String place;
 
-    public LOCATION(String id, List<String> List) {
-        super(List, id);
+    public LOCATION(String place, List<String> List) {
+        super(List);
+        this.place = place;
     }
     
-    // public String getPlace(){
-    //     return place;
-    // }
+    public String getPlace(){
+        return place;
+    }
 
     public void print(){
-        System.out.println(id + ": " + amount);
+        System.out.println(place + ":" + amount);
     }
 }

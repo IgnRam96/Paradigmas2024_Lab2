@@ -3,17 +3,18 @@ package namedEntities;
 import java.util.List;
 
 public class OTHER extends NamedEntity{
-    // private String description;
+    private String description;
 
-    public OTHER(String id, List<String> List) {
-        super(List, id);
+    public OTHER(String description, List<String> List) {
+        super(List);
+        this.description = description;
     }
 
-    // public String getDescription(){
-    //     return id;
-    // }
+    public String getDescription(){
+        return description;
+    }
 
     public void print(){
-        System.out.println(id + ": " + amount);
+        System.out.println(description + ":" + amount);
     }
 }
