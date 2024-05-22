@@ -106,36 +106,37 @@ public class App {
             // Boolean found = false;
             for(String candidato : candidatos){
                 for(DiccionaryData dictionaryEntry : diccionaryList){
-                    List<String> keywords = dictionaryEntry.getKeywords();
-                    for(String keyword : keywords){
-                        if(candidato.equals(keyword)){
-                            List<String> topics = new ArrayList<String>();
-                            if(dictionaryEntry.getTopics().equals(null)){
-                                topics.add("OTHER");
-                            } else {
-                                topics = dictionaryEntry.getTopics();
-                            }
-
-                            switch(dictionaryEntry.getCategory()){
-                                case "PERSON":
-                                    PERSON newNamedEntity = new PERSON(dictionaryEntry.getLabel(), topics);
-                                    addOrIncrease(newNamedEntity,entidadesNombradas);
-                                    break;
-                                case "LOCATION":
-                                    LOCATION newNamedEntity1 = new LOCATION(dictionaryEntry.getLabel() ,topics);
-                                    addOrIncrease(newNamedEntity1,entidadesNombradas);
-                                    break;
-                                case "ORGANIZATION":
-                                    ORGANIZATION newNamedEntity2 = new ORGANIZATION(dictionaryEntry.getLabel(), topics);
-                                    addOrIncrease(newNamedEntity2,entidadesNombradas);
-                                    break;
-                                default:
-                                    OTHER newNamedEntity3 = new OTHER(dictionaryEntry.getLabel(), topics);
-                                    addOrIncrease(newNamedEntity3,entidadesNombradas);
-                                    break;
-                            }   
+                    for(NamedEntity entidadNombrada : entidadesNombradas){
+                        if(dictionaryEntry.getLabel().equals(entidadNombrada.getId()) && dictionaryEntry.getCategory().equals(entidadNombrada.getCategory())){
+                            System.out.println("--------Que loco q ande");
                         }
                     }
+                        List<String> keywords = dictionaryEntry.getKeywords();
+                        for(String keyword : keywords){
+                            if(candidato.equals(keyword)){
+                                List<String> topics = new ArrayList<String>();
+                                if(dictionaryEntry.getTopics().equals(null)){
+                                    topics.add("OTHER");
+                                } else {
+                                    topics = dictionaryEntry.getTopics();
+                                }
+
+                                switch(dictionaryEntry.getCategory()){
+                                    case "PERSON":
+                                        PERSON newNamedEntity = new PERSON(dictionaryEntry.getLabel(), topics);
+                                        break;
+                                    case "LOCATION":
+                                        LOCATION newNamedEntity1 = new LOCATION(dictionaryEntry.getLabel() ,topics);
+                                        break;
+                                    case "ORGANIZATION":
+                                        ORGANIZATION newNamedEntity2 = new ORGANIZATION(dictionaryEntry.getLabel(), topics);
+                                        break;
+                                    default:
+                                        OTHER newNamedEntity3 = new OTHER(dictionaryEntry.getLabel(), topics);
+                                        break;
+                                }   
+                            }
+                        }
                 }
             }
 
