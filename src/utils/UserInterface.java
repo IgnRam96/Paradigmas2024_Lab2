@@ -33,8 +33,18 @@ public class UserInterface {
                             optionDict.put(option.getName(), args[i + 1]);
                             i++;
                         } else {
-                            System.out.println("Invalid inputs");
-                            System.exit(1);
+                            if (option.getName().equals("-sf")) {
+                                optionDict.put(option.getName(), "cat");
+                            } else if (option.getName().equals("-ne")){
+                                optionDict.put(option.getName(), null);
+                            //} else if (option.getName().equals("-f")){
+                            //    optionDict.put(option.getName(), "lmgral, lmnoti");
+                            // Falta el caso donde no se pide un feed en especifico y hay que incluir todos los feeds, en ese caso creo
+                            // que podriamos hacer una lista con los feeds pero necesitamos tambien cambiar el App.Java y el config.java
+                            } else {
+                                System.out.println("Invalid inputs");
+                                System.exit(1);
+                            }
                         }
                     }
                 }
@@ -43,10 +53,29 @@ public class UserInterface {
 
         Boolean printFeed = optionDict.containsKey("-pf");
         Boolean computeNamedEntities = optionDict.containsKey("-ne");
+        
         String heuristic = optionDict.get("-ne");
         String feedKey = optionDict.get("-f");
-        String statsFormat = optionDict.get("-sf"); //Posible error.
+        String sf = optionDict.get("-sf");
+        
+        if (computeNamedEntities){
+            if (heuristic == null) {
+                computeNamedEntities = false;
+                printFeed = true;
+            }
+        }
+        
+        if (sf == null) {
+            return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "cat");
+        } else if ((sf.equals("cat"))){
+            return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "cat");
+        } else if (sf.equals("topic")){
+            return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "topic");
+        } else {
+            System.out.println("Invalid inputs");
+            System.exit(1);
+            return null;
+        }
 
-        return new Config(printFeed, computeNamedEntities, feedKey, heuristic, statsFormat);
     }
 }
