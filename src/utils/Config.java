@@ -1,13 +1,15 @@
 package utils;
 
+import java.util.List;
+
 public class Config {
     private boolean printFeed = false;
     private boolean computeNamedEntities = false;
-    private String feedKey;
+    private List<String> feedKey;
     private String heuristic;
     private String statsFormat;
 
-    public Config(boolean printFeed, boolean computeNamedEntities, String feedKey, String heuristic, String statsFormat) {
+    public Config(boolean printFeed, boolean computeNamedEntities, List<String> feedKey, String heuristic, String statsFormat) {
         this.printFeed = printFeed;
         this.computeNamedEntities = computeNamedEntities;
         this.feedKey = feedKey;
@@ -23,7 +25,7 @@ public class Config {
         return computeNamedEntities;
     }
 
-    public String getFeedKey() {
+    public List<String> getFeedKey() {
         return feedKey;
     }
 

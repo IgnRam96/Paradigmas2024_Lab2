@@ -29,7 +29,7 @@ public class App {
 
         UserInterface ui = new UserInterface();
         Config config = ui.handleInput(args);
-
+        System.out.println(config.getFeedKey());
         run(config, feedsDataArray);
     }
 
@@ -78,15 +78,17 @@ public class App {
         System.out.println("Printing feed(s) ");
         Boolean found = false;
         for (FeedsData feedData : feedsDataArray){
-            if (feedData.getLabel().equals(config.getFeedKey())) {
-                    System.out.println("Fetching feed " + feedData.getLabel());
-                try {
-                    String feedXML = feed.FeedParser.fetchFeed(feedData.getUrl());
-                    List<Article> articles = feed.FeedParser.parseXML(feedXML);
-                    allArticles.addAll(articles);
-                    found = true;
-                } catch (Exception e) {
-                    e.printStackTrace();
+            for (Integer i = 0; i < config.getFeedKey().size(); i++) {
+                if (feedData.getLabel().equals(config.getFeedKey().get(i))) {
+                        System.out.println("Fetching feed " + feedData.getLabel());
+                    try {
+                        String feedXML = feed.FeedParser.fetchFeed(feedData.getUrl());
+                        List<Article> articles = feed.FeedParser.parseXML(feedXML);
+                        allArticles.addAll(articles);
+                        found = true;
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
                 }
             }
         }

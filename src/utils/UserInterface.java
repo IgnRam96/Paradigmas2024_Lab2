@@ -22,7 +22,6 @@ public class UserInterface {
     }
 
     public Config handleInput(String[] args) {
-
         for (Integer i = 0; i < args.length; i++) {
             for (Option option : options) {
                 if (option.getName().equals(args[i]) || option.getLongName().equals(args[i])) {
@@ -31,16 +30,19 @@ public class UserInterface {
                     } else {
                         if (i + 1 < args.length && !args[i + 1].startsWith("-")) {
                             optionDict.put(option.getName(), args[i + 1]);
+                            if (option.getName().equals("-f") && i+2 < args.length && !args[i + 2].startsWith("-")){
+                                optionDict.put("-f2", args[i+2]); // HARDCODEADO
+                            }
                             i++;
                         } else {
                             if (option.getName().equals("-sf")) {
                                 optionDict.put(option.getName(), "cat");
                             } else if (option.getName().equals("-ne")){
                                 optionDict.put(option.getName(), null);
-                            //} else if (option.getName().equals("-f")){
-                            //    optionDict.put(option.getName(), "lmgral, lmnoti");
-                            // Falta el caso donde no se pide un feed en especifico y hay que incluir todos los feeds, en ese caso creo
-                            // que podriamos hacer una lista con los feeds pero necesitamos tambien cambiar el App.Java y el config.java
+                            } else if (option.getName().equals("-f")){
+                                optionDict.put(option.getName(), "lmgral");
+                                optionDict.put("-f2", "lmnoti");
+                                // Aca podriamos agregar los de p12 pero como andan mal no los pongo, se supone q van aca.
                             } else {
                                 System.out.println("Invalid inputs");
                                 System.exit(1);
@@ -55,7 +57,14 @@ public class UserInterface {
         Boolean computeNamedEntities = optionDict.containsKey("-ne");
         
         String heuristic = optionDict.get("-ne");
-        String feedKey = optionDict.get("-f");
+        
+        List<String> feedKey = new ArrayList<>();
+        feedKey.add(optionDict.get("-f"));
+        
+        if (optionDict.containsKey("-f2")){
+            feedKey.add(optionDict.get("-f2"));
+        }
+
         String sf = optionDict.get("-sf");
         
         if (computeNamedEntities){
