@@ -1,0 +1,167 @@
+import java.util.List;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+import feed.Article;
+import namedEntities.LOCATION;
+import namedEntities.NamedEntity;
+import namedEntities.ORGANIZATION;
+import namedEntities.OTHER;
+import namedEntities.PERSON;
+import namedEntities.UtilsNamedEntities;
+import namedEntities.heuristics.CapitalizedWordHeuristic;
+import utils.Config;
+import utils.DiccionaryData;
+import utils.FeedsData;
+import utils.JSONParser;
+
+public class UtilsApp {
+    private List<Article> allArticles;
+
+    public UtilsApp() {
+        allArticles = new ArrayList<>();
+    }
+
+    public void buildArticles(Config config, List<FeedsData> feedsDataArray){
+        System.out.println("Printing feed(s) ");
+        Boolean found = false;
+        for (FeedsData feedData : feedsDataArray){
+            for (Integer i = 0; i < config.getFeedKey().size(); i++) {
+                if (feedData.getLabel().equals(config.getFeedKey().get(i))) {
+                        System.out.println("Fetching feed " + feedData.getLabel());
+                    try {
+                        String feedXML = feed.FeedParser.fetchFeed(feedData.getUrl());
+                        List<Article> articles = feed.FeedParser.parseXML(feedXML);
+                        allArticles.addAll(articles);
+                        found = true;
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+        }
+        if (!found) {
+            System.out.println("Feed key not found");
+        }
+    }
+
+    public void printArticles(Config config, List<FeedsData> feedsDataArray){
+        if (config.getPrintFeed()) {
+            for(Article article : allArticles){
+                article.print();
+            }
+        }
+    }
+
+    public List<NamedEntity> computedNamedEntities(Config config, List<FeedsData> feedsDataArray){
+        List<NamedEntity> entidadesNombradas = new ArrayList<NamedEntity>();
+        
+        if (config.getComputeNamedEntities()) {
+
+            if(config.getHeuristic().equals("CapitalizedWordHeuristic")) {
+                System.out.println("Computing named entities using " + config.getHeuristic());
+            } 
+
+            List<String> candidatos = new ArrayList<String>();
+            for(Article article : allArticles){
+                String Concatenado = article.getTitle() + article.getDescription();
+                CapitalizedWordHeuristic capitalizedWordHeuristic = new CapitalizedWordHeuristic();
+                List<String> heuristica = capitalizedWordHeuristic.extractCandidates(Concatenado);
+                candidatos.addAll(heuristica);
+            }
+
+            List<DiccionaryData> diccionaryList = new ArrayList<DiccionaryData>();
+            try {
+                diccionaryList = JSONParser.parseJsonDiccionaryData("src/data/dictionary.json");
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            for(String candidato : candidatos){
+                for(DiccionaryData dictionaryEntry : diccionaryList){
+                    List<String> keywords = dictionaryEntry.getKeywords();
+                    for(String keyword : keywords){
+                        if(candidato.equals(keyword)){
+                            List<String> topics = new ArrayList<String>();
+                            if(dictionaryEntry.getTopics().equals(null)){
+                                topics.add("OTHER");
+                            } else {
+                                topics = dictionaryEntry.getTopics();
+                            }
+
+                            switch(dictionaryEntry.getCategory()){
+                                case "PERSON":
+                                    PERSON newNamedEntity = new PERSON(dictionaryEntry.getLabel(), topics);
+                                    addOrIncrease(newNamedEntity,entidadesNombradas);
+                                    break;
+                                case "LOCATION":
+                                    LOCATION newNamedEntity1 = new LOCATION(dictionaryEntry.getLabel() ,topics);
+                                    addOrIncrease(newNamedEntity1,entidadesNombradas);
+                                    break;
+                                case "ORGANIZATION":
+                                    ORGANIZATION newNamedEntity2 = new ORGANIZATION(dictionaryEntry.getLabel(), topics);
+                                    addOrIncrease(newNamedEntity2,entidadesNombradas);
+                                    break;
+                                default:
+                                    OTHER newNamedEntity3 = new OTHER(dictionaryEntry.getLabel(), topics);
+                                    addOrIncrease(newNamedEntity3,entidadesNombradas);
+                                    break;
+                            }   
+                        }
+                    }
+                }
+            }
+        }
+
+        return entidadesNombradas;
+    }
+
+    public void printStats(List<NamedEntity> entidadesNombradas){
+        System.out.println("-".repeat(80));
+        System.out.println("\nStats: \n");
+        UtilsNamedEntities utilsNE = new UtilsNamedEntities();
+            HashMap<String,List<NamedEntity>> categorias = new HashMap<String,List<NamedEntity>>();
+            
+            for (String cat : utilsNE.getCategories()){
+                List<NamedEntity> list = new ArrayList<NamedEntity>();
+                categorias.put(cat, list);
+            }
+            
+            for(NamedEntity entidadNombrada : entidadesNombradas){
+                switch(entidadNombrada.getClass().getSimpleName()){
+                    case "PERSON":
+                        categorias.get("PERSON").add(entidadNombrada);
+                        break;
+                    case "LOCATION":
+                        categorias.get("LOCATION").add(entidadNombrada);
+                        break;
+                    case "ORGANIZATION":
+                        categorias.get("ORGANIZATION").add(entidadNombrada);
+                        break;
+                    default:
+                        categorias.get("OTHER").add(entidadNombrada);
+                        break;
+                }
+            }
+            System.out.println("Category: PERSON");
+            for(NamedEntity entidadNombrada : categorias.get("PERSON")){
+                entidadNombrada.print();
+            }
+            
+            System.out.println("-".repeat(80));
+    }
+
+    private static void addOrIncrease(NamedEntity newNamedEntity,List<NamedEntity> entidadesNombradas){
+        Boolean found = false;
+        for(NamedEntity entidadNombrada : entidadesNombradas) {
+            if(newNamedEntity.equals(entidadNombrada)){
+                entidadNombrada.addAmount();
+                found = true;
+                break;
+            } 
+        }
+        if(!found){
+           entidadesNombradas.add(newNamedEntity); 
+        }
+    }
+}
