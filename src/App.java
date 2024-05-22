@@ -29,29 +29,9 @@ public class App {
 
         UserInterface ui = new UserInterface();
         Config config = ui.handleInput(args);
-        System.out.println(config.getFeedKey());
+        
         run(config, feedsDataArray);
     }
-
-    // private static Boolean existsInEN(String name, String category, List<NamedEntity> entidadesNombradas){
-    //     for(NamedEntity entidadNombrada : entidadesNombradas){
-    //         if(category.equals())
-    //     }
-    //     switch(category){
-    //         case PERSON:
-    //             PERSON newNamedEntity = new PERSON(dictionaryEntry.getLabel(), dictionaryEntry.getTopics());
-    //             break;
-    //         case LOCATION:
-    //             LOCATION newNamedEntity = new LOCATION(dictionaryEntry.getLabel() ,dictionaryEntry.getTopics());
-    //             break;
-    //         case ORGANIZATION:
-    //             ORGANIZATION newNamedEntity = new ORGANIZATION(dictionaryEntry.getLabel(), dictionaryEntry.getTopics());
-    //             break;
-    //         default:
-    //             OTHER newNamedEntity = new OTHER(dictionaryEntry.getLabel(), dictionaryEntry.getTopics());
-    //             break;
-    //     }  
-    // }
 
     private static void addOrIncrease(NamedEntity newNamedEntity,List<NamedEntity> entidadesNombradas){
         Boolean found = false;
