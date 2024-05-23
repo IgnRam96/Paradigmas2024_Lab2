@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-
 public class UtilsNamedEntities {
 
     private List<String> Topics;
@@ -18,7 +17,6 @@ public class UtilsNamedEntities {
         Categories = Arrays.asList("PERSON", "LOCATION", "ORGANIZATION", "OTHER");
         Heuristics = new ArrayList<String>();
         Heuristics = Arrays.asList("CapitalizedWordHeuristic");
-
     }
     
     public List<String> getTopics() {

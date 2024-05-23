@@ -1,8 +1,10 @@
 import java.util.List;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashMap;
 
 import feed.Article;
+
 import namedEntities.LOCATION;
 import namedEntities.NamedEntity;
 import namedEntities.ORGANIZATION;
@@ -10,10 +12,13 @@ import namedEntities.OTHER;
 import namedEntities.PERSON;
 import namedEntities.UtilsNamedEntities;
 import namedEntities.heuristics.CapitalizedWordHeuristic;
+
 import utils.Config;
 import utils.DiccionaryData;
 import utils.FeedsData;
 import utils.JSONParser;
+
+@SuppressWarnings("unchecked")
 
 public class UtilsApp {
     private List<Article> allArticles;
@@ -57,20 +62,26 @@ public class UtilsApp {
         List<NamedEntity> entidadesNombradas = new ArrayList<NamedEntity>();
         
         if (config.getComputeNamedEntities()) {
+            UtilsNamedEntities listUtils = new UtilsNamedEntities();
 
             List<String> candidatos = new ArrayList<String>();
-            switch (config.getHeuristic()) {
-                case "CapitalizedWordHeuristic":
-                    System.out.println("Computing named entities using " + config.getHeuristic());
+            if(listUtils.getHeuristics().contains(config.getHeuristic())){
+                int index = listUtils.getHeuristics().indexOf(config.getHeuristic());
+                String classPath = "namedEntities.heuristics." + listUtils.getHeuristics().get(index);
+                try{
+                    Class<?> clazz = Class.forName(classPath);
                     for(Article article : allArticles){
+                        Object instance = clazz.getDeclaredConstructor().newInstance();
+                        Method heuristicMethod = clazz.getMethod("extractCandidates", String.class);
                         String Concatenado = article.getTitle() + article.getDescription();
-                        CapitalizedWordHeuristic capitalizedWordHeuristic = new CapitalizedWordHeuristic();
-                        List<String> heuristica = capitalizedWordHeuristic.extractCandidates(Concatenado);
-                        candidatos.addAll(heuristica);
+                        Object result = heuristicMethod.invoke(instance, Concatenado);
+                        if(result instanceof List<?>){
+                            candidatos.addAll((List<String>)result);
+                        }
                     }
-                    break;
-                default:
-                    break;
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
             }
 
             List<DiccionaryData> diccionaryList = new ArrayList<DiccionaryData>();
@@ -150,20 +161,21 @@ public class UtilsApp {
                 }
                 
                 for(NamedEntity entidadNombrada : entidadesNombradas){
-                    switch(entidadNombrada.getClass().getSimpleName()){
-                        case "PERSON":
-                            categorias.get("PERSON").add(entidadNombrada);
-                            break;
-                        case "LOCATION":
-                            categorias.get("LOCATION").add(entidadNombrada);
-                            break;
-                        case "ORGANIZATION":
-                            categorias.get("ORGANIZATION").add(entidadNombrada);
-                            break;
-                        default:
-                            categorias.get("OTHER").add(entidadNombrada);
-                            break;
-                    }
+                    categorias.get(entidadNombrada.getClass().getSimpleName()).add(entidadNombrada);
+                    // switch(entidadNombrada.getClass().getSimpleName()){
+                    //     case "PERSON":
+                    //         categorias.get("PERSON").add(entidadNombrada);
+                    //         break;
+                    //     case "LOCATION":
+                    //         categorias.get("LOCATION").add(entidadNombrada);
+                    //         break;
+                    //     case "ORGANIZATION":
+                    //         categorias.get("ORGANIZATION").add(entidadNombrada);
+                    //         break;
+                    //     default:
+                    //         categorias.get("OTHER").add(entidadNombrada);
+                    //         break;
+                    // }
                 }
                 
                 for (String cat : utilsNE.getCategories()){
@@ -186,6 +198,8 @@ public class UtilsApp {
                 }
                 for(NamedEntity entidadNombrada : entidadesNombradas){
                     for (Integer i = 0; i < entidadNombrada.getTopic().size() ; i++){
+                        // String topic = entidadNombrada.getTopic().get(i);
+                        // topics.get(topic).add(entidadNombrada);
                         switch(entidadNombrada.getTopic().get(i)){
                             case "POLITICS":
                                 topics.get("POLITICS").add(entidadNombrada);
