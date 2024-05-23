@@ -3,18 +3,18 @@ package namedEntities;
 import java.util.List;
 
 public class ORGANIZATION extends NamedEntity{
-    private String orgName;
+    private String country;
 
-    public ORGANIZATION(String orgName, List<String> List) {
-        super(List);
-        this.orgName = orgName;
+    public ORGANIZATION(String id, List<String> List, String country) {
+        super(id, List);
+        this.country = country;
     }
 
-    public String getOrgName(){
-        return orgName;
+    public String getCountry(){
+        return country;
     }
 
     public void print(){
-        System.out.println(orgName + ":" + amount);
+        System.out.println("\t" + id + "(" + amount + ")" + "located in" + country);
     }
 }

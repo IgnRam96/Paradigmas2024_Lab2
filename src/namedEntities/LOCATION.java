@@ -3,18 +3,24 @@ package namedEntities;
 import java.util.List;
 
 public class LOCATION extends NamedEntity{
-    private String place;
+    private float latitud;
+    private float longitud;
 
-    public LOCATION(String place, List<String> List) {
-        super(List);
-        this.place = place;
+    public LOCATION(String id, List<String> List, float latitud, float longitud) {
+        super(id, List);
+        this.latitud = latitud;
+        this.longitud = longitud;
     }
     
-    public String getPlace(){
-        return place;
+    public float getLatitud(){
+        return latitud;
+    }
+
+    public float getLongitud(){
+        return longitud;
     }
 
     public void print(){
-        System.out.println(place + ":" + amount);
+        System.out.println("\t" + id + "(" + amount + ")" + "located at " + "(" + latitud + "," + longitud + ")");
     }
 }

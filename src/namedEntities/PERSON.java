@@ -3,18 +3,18 @@ package namedEntities;
 import java.util.List;
 
 public class PERSON extends NamedEntity{
-    private String name;
+    private Integer age;
 
-    public PERSON(String name, List<String> List) {
-        super(List);
-        this.name = name;
+    public PERSON(String id, List<String> List, int age) {
+        super(id, List);
+        this.age = age;
     }
 
-    public String getName(){
-        return name;
+    public Integer getAge(){
+        return age;
     }
 
     public void print(){
-        System.out.println(name + ":" + amount);
+        System.out.println("\t" + id + "(" + amount + ")" + ", age:" + age);
     }
 }
