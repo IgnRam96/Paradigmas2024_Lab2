@@ -118,6 +118,7 @@ public class App {
                         aux = isInListNamedEntity(dictionaryEntry.getLabel(), entidadesNombradas, "ANY");
                         if(!aux.equals(-1) && dictionaryEntry.getCategory().equals(entidadesNombradas.get(aux).getClass().getSimpleName())) {
                             entidadesNombradas.get(aux).addAmount();
+                            break;
                         } else {
                             List<String> topics = new ArrayList<String>();
                             if(dictionaryEntry.getTopics().equals(null)){
@@ -140,13 +141,15 @@ public class App {
                                     break;
                             }  
                         }
+                        break;
+                    }
+                }
+                if(!inDictionary){
+                    aux = isInListNamedEntity(candidato, entidadesNombradas, "OTHER");
+                    if(aux.equals(-1)){
+                        entidadesNombradas.add(new OTHER(candidato, List.of("OTHER")));
                     } else {
-                        aux = isInListNamedEntity(candidato, entidadesNombradas, "OTHER");
-                        if(aux.equals(-1)){
-                            entidadesNombradas.add(new OTHER(candidato, List.of("OTHER")));
-                        } else {
-                            entidadesNombradas.get(aux).addAmount();
-                        }
+                        entidadesNombradas.get(aux).addAmount();
                     }
                 }
             }
@@ -180,6 +183,18 @@ public class App {
                 }
             }
             System.out.println("Category: PERSON");
+            for(NamedEntity entidadNombrada : categorias.get("PERSON")){
+                entidadNombrada.print();
+            }
+            System.out.println("Category: LOCATION");
+            for(NamedEntity entidadNombrada : categorias.get("LOCATION")){
+                entidadNombrada.print();
+            }
+            System.out.println("Category: ORGANIZATION");
+            for(NamedEntity entidadNombrada : categorias.get("ORGANIZATION")){
+                entidadNombrada.print();
+            }
+            System.out.println("Category: OTHER");
             for(NamedEntity entidadNombrada : categorias.get("OTHER")){
                 entidadNombrada.print();
             }
