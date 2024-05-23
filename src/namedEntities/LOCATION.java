@@ -21,6 +21,6 @@ public class LOCATION extends NamedEntity{
     }
 
     public void print(){
-        System.out.println("\t" + id + "(" + amount + ")" + "located at " + "(" + latitud + "," + longitud + ")");
+        System.out.println("\t" + id + " (" + amount + ")" + ", located at " + "(" + latitud + "," + longitud + ")");
     }
 }

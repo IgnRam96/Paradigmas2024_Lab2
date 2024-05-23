@@ -15,6 +15,6 @@ public class PERSON extends NamedEntity{
     }
 
     public void print(){
-        System.out.println("\t" + id + "(" + amount + ")" + ", age:" + age);
+        System.out.println("\t" + id + " (" + amount + ")" + ", age:" + age);
     }
 }

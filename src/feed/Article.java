@@ -18,7 +18,7 @@ public class Article {
         System.out.println("Description: " + description);
         System.out.println("Publication Date: " + pubDate);
         System.out.println("Link: " + url);
-        System.out.println("************************************");
+        System.out.println("************************************\n");
     }
 
     public String getTitle() {

@@ -28,7 +28,7 @@ public class UtilsApp {
         for (FeedsData feedData : feedsDataArray){
             for (Integer i = 0; i < config.getFeedKey().size(); i++) {
                 if (feedData.getLabel().equals(config.getFeedKey().get(i))) {
-                        System.out.println("Fetching feed " + feedData.getLabel());
+                        System.out.println("Fetching feed " + feedData.getLabel() + "\n");
                     try {
                         String feedXML = feed.FeedParser.fetchFeed(feedData.getUrl());
                         List<Article> articles = feed.FeedParser.parseXML(feedXML);
@@ -41,7 +41,7 @@ public class UtilsApp {
             }
         }
         if (!found) {
-            System.out.println("Feed key not found");
+            System.out.println("Feed key not found\n");
         }
     }
 
@@ -61,7 +61,7 @@ public class UtilsApp {
             List<String> candidatos = new ArrayList<String>();
             switch (config.getHeuristic()) {
                 case "CapitalizedWordHeuristic":
-                    System.out.println("Computing named entities using " + config.getHeuristic());
+                    System.out.println("Computing named entities using " + config.getHeuristic() + "\n");
                     for(Article article : allArticles){
                         String Concatenado = article.getTitle() + article.getDescription();
                         CapitalizedWordHeuristic capitalizedWordHeuristic = new CapitalizedWordHeuristic();
@@ -139,7 +139,7 @@ public class UtilsApp {
         if (config.getStatsFormat() != null) { 
             if (config.getStatsFormat().equals("cat")) {
                 System.out.println("-".repeat(80));
-                System.out.println("Stats format: " + config.getStatsFormat());
+                System.out.println("Stats format: " + config.getStatsFormat() + "\n");
         
                 UtilsNamedEntities utilsNE = new UtilsNamedEntities();
                 HashMap<String,List<NamedEntity>> categorias = new HashMap<String,List<NamedEntity>>();
@@ -175,7 +175,7 @@ public class UtilsApp {
                 }    
             } else if (config.getStatsFormat().equals("topic")) {
                 System.out.println("-".repeat(80));
-                System.out.println("Stats format: " + config.getStatsFormat());
+                System.out.println("Stats format: " + config.getStatsFormat() + "\n");
                 
                 UtilsNamedEntities utils = new UtilsNamedEntities();
                 HashMap<String,List<NamedEntity>> topics = new HashMap<String,List<NamedEntity>>();

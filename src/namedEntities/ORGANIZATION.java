@@ -15,6 +15,6 @@ public class ORGANIZATION extends NamedEntity{
     }
 
     public void print(){
-        System.out.println("\t" + id + "(" + amount + ")" + "located in" + country);
+        System.out.println("\t" + id + " (" + amount + ")" + ", located in" + country);
     }
 }

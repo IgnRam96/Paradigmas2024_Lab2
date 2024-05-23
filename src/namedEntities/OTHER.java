@@ -9,6 +9,6 @@ public class OTHER extends NamedEntity{
     }
 
     public void print(){
-        System.out.println("\t" + id + "(" + amount + ")");
+        System.out.println("\t" + id + " (" + amount + ")");
     }
 }
