@@ -74,17 +74,20 @@ public class UserInterface {
             }
         }
         
-        if (sf == null) {
-            return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "cat");
-        } else if ((sf.equals("cat"))){
-            return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "cat");
-        } else if (sf.equals("topic")){
-            return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "topic");
+        if (optionDict.containsKey("-sf")){
+            if (sf == null) {
+                return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "cat");
+            } else if ((sf.equals("cat"))){
+                return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "cat");
+            } else if (sf.equals("topic")){
+                return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "topic");
+            } else {
+                System.out.println("Invalid inputs");
+                System.exit(1);
+                return null;
+            }
         } else {
-            System.out.println("Invalid inputs");
-            System.exit(1);
-            return null;
+            return new Config(printFeed, computeNamedEntities, feedKey, heuristic, null);
         }
-
     }
 }

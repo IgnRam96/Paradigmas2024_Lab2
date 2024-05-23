@@ -116,39 +116,97 @@ public class UtilsApp {
         return entidadesNombradas;
     }
 
-    public void printStats(List<NamedEntity> entidadesNombradas){
-        System.out.println("-".repeat(80));
-        System.out.println("\nStats: \n");
-        UtilsNamedEntities utilsNE = new UtilsNamedEntities();
-            HashMap<String,List<NamedEntity>> categorias = new HashMap<String,List<NamedEntity>>();
-            
-            for (String cat : utilsNE.getCategories()){
-                List<NamedEntity> list = new ArrayList<NamedEntity>();
-                categorias.put(cat, list);
-            }
-            
-            for(NamedEntity entidadNombrada : entidadesNombradas){
-                switch(entidadNombrada.getClass().getSimpleName()){
-                    case "PERSON":
-                        categorias.get("PERSON").add(entidadNombrada);
-                        break;
-                    case "LOCATION":
-                        categorias.get("LOCATION").add(entidadNombrada);
-                        break;
-                    case "ORGANIZATION":
-                        categorias.get("ORGANIZATION").add(entidadNombrada);
-                        break;
-                    default:
-                        categorias.get("OTHER").add(entidadNombrada);
-                        break;
+    public void printStats(Config config, List<NamedEntity> entidadesNombradas){
+        if (config.getStatsFormat() != null) { 
+            if (config.getStatsFormat().equals("cat")) {
+                System.out.println("-".repeat(80));
+                System.out.println("Stats format: " + config.getStatsFormat());
+        
+                UtilsNamedEntities utilsNE = new UtilsNamedEntities();
+                HashMap<String,List<NamedEntity>> categorias = new HashMap<String,List<NamedEntity>>();
+                
+                for (String cat : utilsNE.getCategories()){
+                    List<NamedEntity> list = new ArrayList<NamedEntity>();
+                    categorias.put(cat, list);
                 }
-            }
-            System.out.println("Category: PERSON");
-            for(NamedEntity entidadNombrada : categorias.get("PERSON")){
-                entidadNombrada.print();
-            }
-            
-            System.out.println("-".repeat(80));
+                
+                for(NamedEntity entidadNombrada : entidadesNombradas){
+                    switch(entidadNombrada.getClass().getSimpleName()){
+                        case "PERSON":
+                            categorias.get("PERSON").add(entidadNombrada);
+                            break;
+                        case "LOCATION":
+                            categorias.get("LOCATION").add(entidadNombrada);
+                            break;
+                        case "ORGANIZATION":
+                            categorias.get("ORGANIZATION").add(entidadNombrada);
+                            break;
+                        default:
+                            categorias.get("OTHER").add(entidadNombrada);
+                            break;
+                    }
+                }
+                
+                for (String cat : utilsNE.getCategories()){
+                    System.out.println("Category: " + cat);
+                    for(NamedEntity entidadNombrada : categorias.get(cat)){
+                        entidadNombrada.print();
+                    }
+                    System.out.println("-".repeat(80));
+                }    
+            } else if (config.getStatsFormat().equals("topic")) {
+                System.out.println("-".repeat(80));
+                System.out.println("Stats format: " + config.getStatsFormat());
+                
+                UtilsNamedEntities utils = new UtilsNamedEntities();
+                HashMap<String,List<NamedEntity>> topics = new HashMap<String,List<NamedEntity>>();
+                
+                for (String topic : utils.getTopics()){
+                    List<NamedEntity> lista = new ArrayList<NamedEntity>();
+                    topics.put(topic, lista);
+                }
+                for(NamedEntity entidadNombrada : entidadesNombradas){
+                    for (Integer i = 0; i < entidadNombrada.getTopic().size() ; i++){
+                        switch(entidadNombrada.getTopic().get(i)){
+                            case "POLITICS":
+                                topics.get("POLITICS").add(entidadNombrada);
+                                break;
+                            case "SPORTS":
+                                topics.get("SPORTS").add(entidadNombrada);
+                                break;
+                            case "ECONOMY":
+                                topics.get("ECONOMY").add(entidadNombrada);
+                                break;
+                            case "HEALTH":
+                                topics.get("HEALTH").add(entidadNombrada);
+                                break;
+                            case "TECHNOLOGY":
+                                topics.get("TECHNOLOGY").add(entidadNombrada);
+                                break;
+                            case "CULTURE":
+                                topics.get("CULTURE").add(entidadNombrada);
+                                break;
+                            case "SCIENCE":
+                                topics.get("SCIENCE").add(entidadNombrada);
+                                break;
+                            case "ENTERTAINMENT":
+                                topics.get("ENTERTAINMENT").add(entidadNombrada);
+                                break;
+                            default:
+                                topics.get("OTHER").add(entidadNombrada);
+                                break;
+                        }
+                    }
+                }
+                for (String topic : utils.getTopics()){
+                    System.out.println("Topic: " + topic);
+                    for(NamedEntity entidadNombrada : topics.get(topic)){
+                        entidadNombrada.print();
+                    }
+                    System.out.println("-".repeat(80));
+                } 
+            } 
+        }
     }
 
     private static void addOrIncrease(NamedEntity newNamedEntity,List<NamedEntity> entidadesNombradas){

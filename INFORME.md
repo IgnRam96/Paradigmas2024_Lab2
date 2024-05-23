@@ -28,13 +28,13 @@ Pueden usar esta checklist para indicar el avance.
 - [$] Implementarla
 - [$] Extracción
     - [ ] Implementación de heurísticas
-- [$] Clasificación
+- [~] Clasificación
     - [~] Por tópicos
     - [~] Por categorías
 - Estadísticas
-    - [ ] Por tópicos
-    - [~] Por categorías
-    - [ ] Impresión de estadísticas
+    - [$] Por tópicos
+    - [$] Por categorías
+    - [$] Impresión de estadísticas
 
 ## 1.4 Limpieza de código
 - [ ] Pasar un formateador de código
