@@ -43,6 +43,5 @@ public class App {
         if (entidadesNombradas != null && config.getComputeNamedEntities()) {
             utilsApp.printStats(config, entidadesNombradas);
         }
-
     }
 }

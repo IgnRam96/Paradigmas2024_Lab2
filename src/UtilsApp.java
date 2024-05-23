@@ -81,36 +81,52 @@ public class UtilsApp {
             }
 
             for(String candidato : candidatos){
+                Integer aux;
+                Boolean inDictionary = false;
                 for(DiccionaryData dictionaryEntry : diccionaryList){
                     List<String> keywords = dictionaryEntry.getKeywords();
                     for(String keyword : keywords){
-                        if(candidato.equals(keyword)){
+                        if(keyword.equals(candidato)){
+                            inDictionary = true;
+                            break;
+                        }
+                    }
+                    if(inDictionary){
+                        aux = isInListNamedEntity(dictionaryEntry.getLabel(), entidadesNombradas, "ANY");
+                        if(!aux.equals(-1) && dictionaryEntry.getCategory().equals(entidadesNombradas.get(aux).getClass().getSimpleName())) {
+                            entidadesNombradas.get(aux).addAmount();
+                            break;
+                        } else {
                             List<String> topics = new ArrayList<String>();
                             if(dictionaryEntry.getTopics().equals(null)){
                                 topics.add("OTHER");
                             } else {
                                 topics = dictionaryEntry.getTopics();
                             }
-
                             switch(dictionaryEntry.getCategory()){
                                 case "PERSON":
-                                    PERSON newNamedEntity = new PERSON(dictionaryEntry.getLabel(), topics);
-                                    addOrIncrease(newNamedEntity,entidadesNombradas);
+                                    entidadesNombradas.add(new PERSON(dictionaryEntry.getLabel(), topics, 0));
                                     break;
                                 case "LOCATION":
-                                    LOCATION newNamedEntity1 = new LOCATION(dictionaryEntry.getLabel() ,topics);
-                                    addOrIncrease(newNamedEntity1,entidadesNombradas);
+                                    entidadesNombradas.add(new LOCATION(dictionaryEntry.getLabel() ,topics, 0, 0));
                                     break;
                                 case "ORGANIZATION":
-                                    ORGANIZATION newNamedEntity2 = new ORGANIZATION(dictionaryEntry.getLabel(), topics);
-                                    addOrIncrease(newNamedEntity2,entidadesNombradas);
+                                    entidadesNombradas.add(new ORGANIZATION(dictionaryEntry.getLabel(), topics, ""));
                                     break;
                                 default:
-                                    OTHER newNamedEntity3 = new OTHER(dictionaryEntry.getLabel(), topics);
-                                    addOrIncrease(newNamedEntity3,entidadesNombradas);
+                                    entidadesNombradas.add(new OTHER(dictionaryEntry.getLabel(), topics));
                                     break;
-                            }   
+                            }  
                         }
+                        break;
+                    }
+                }
+                if(!inDictionary){
+                    aux = isInListNamedEntity(candidato, entidadesNombradas, "OTHER");
+                    if(aux.equals(-1)){
+                        entidadesNombradas.add(new OTHER(candidato, List.of("OTHER")));
+                    } else {
+                        entidadesNombradas.get(aux).addAmount();
                     }
                 }
             }
@@ -212,17 +228,12 @@ public class UtilsApp {
         }
     }
 
-    private static void addOrIncrease(NamedEntity newNamedEntity,List<NamedEntity> entidadesNombradas){
-        Boolean found = false;
-        for(NamedEntity entidadNombrada : entidadesNombradas) {
-            if(newNamedEntity.equals(entidadNombrada)){
-                entidadNombrada.addAmount();
-                found = true;
-                break;
-            } 
+    private static Integer isInListNamedEntity(String id, List<NamedEntity> namedEntities, String cat){
+        for(NamedEntity namedEntity : namedEntities){
+            if(namedEntity.getId().equals(id) && (namedEntity.getClass().getSimpleName().equals(cat) || cat.equals("ANY"))){
+                return namedEntities.indexOf(namedEntity);
+            }
         }
-        if(!found){
-           entidadesNombradas.add(newNamedEntity); 
-        }
+        return -1;
     }
 }

@@ -6,17 +6,19 @@ import java.util.List;
 // Lista de Topics: POLITICS, SPORTS, ECONOMY, HEALTH, TECHNOLGY, CULTURE, SCIENCE, ENTERTAINMENT, OTHER
 
 public class NamedEntity {
+    protected String id;
+    protected int amount;
     private List<String> Topic;
-    protected Integer amount;
     
-    public NamedEntity(List<String> List) {
+    public NamedEntity(String id, List<String> List) {
+        this.id = id;
+        amount = 1;
         Topic = new ArrayList<String>();
         Topic.addAll(List);
-        amount = 1;
     }
     
-    public void addAmount(){
-        amount++;
+    public String getId(){
+        return id;
     }
 
     public Integer getAmount(){
@@ -27,7 +29,11 @@ public class NamedEntity {
         return Topic;
     }
 
+    public void addAmount(){
+        amount++;
+    }
+
     public void print(){
-        System.out.println(amount);
+        System.out.println("\t" + id + "(" + amount + ")");
     }
 }
