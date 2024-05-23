@@ -40,7 +40,7 @@ public class App {
 
         List<NamedEntity> entidadesNombradas = new ArrayList<NamedEntity>();
         entidadesNombradas = utilsApp.computedNamedEntities(config, feedsDataArray);
-        if (entidadesNombradas != null) {
+        if (entidadesNombradas != null && config.getComputeNamedEntities()) {
             utilsApp.printStats(config, entidadesNombradas);
         }
 

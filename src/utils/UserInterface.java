@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import namedEntities.UtilsNamedEntities;
+
 public class UserInterface {
 
     private HashMap<String, String> optionDict;
@@ -67,27 +69,25 @@ public class UserInterface {
 
         String sf = optionDict.get("-sf");
         
+        UtilsNamedEntities listUtils = new UtilsNamedEntities();
         if (computeNamedEntities){
-            if (heuristic == null) {
+            if (heuristic == null || !listUtils.getHeuristics().contains(heuristic)) {
                 computeNamedEntities = false;
                 printFeed = true;
             }
         }
         
-        if (optionDict.containsKey("-sf")){
-            if (sf == null) {
-                return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "cat");
-            } else if ((sf.equals("cat"))){
-                return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "cat");
-            } else if (sf.equals("topic")){
-                return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "topic");
-            } else {
-                System.out.println("Invalid inputs");
-                System.exit(1);
-                return null;
-            }
+        if (sf == null) {
+            return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "cat");
+        } else if ((sf.equals("cat"))){
+            return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "cat");
+        } else if (sf.equals("topic")){
+            return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "topic");
         } else {
-            return new Config(printFeed, computeNamedEntities, feedKey, heuristic, null);
+            System.out.println("Invalid inputs");
+            System.exit(1);
+            return null;
         }
+
     }
 }

@@ -58,16 +58,19 @@ public class UtilsApp {
         
         if (config.getComputeNamedEntities()) {
 
-            if(config.getHeuristic().equals("CapitalizedWordHeuristic")) {
-                System.out.println("Computing named entities using " + config.getHeuristic());
-            } 
-
             List<String> candidatos = new ArrayList<String>();
-            for(Article article : allArticles){
-                String Concatenado = article.getTitle() + article.getDescription();
-                CapitalizedWordHeuristic capitalizedWordHeuristic = new CapitalizedWordHeuristic();
-                List<String> heuristica = capitalizedWordHeuristic.extractCandidates(Concatenado);
-                candidatos.addAll(heuristica);
+            switch (config.getHeuristic()) {
+                case "CapitalizedWordHeuristic":
+                    System.out.println("Computing named entities using " + config.getHeuristic());
+                    for(Article article : allArticles){
+                        String Concatenado = article.getTitle() + article.getDescription();
+                        CapitalizedWordHeuristic capitalizedWordHeuristic = new CapitalizedWordHeuristic();
+                        List<String> heuristica = capitalizedWordHeuristic.extractCandidates(Concatenado);
+                        candidatos.addAll(heuristica);
+                    }
+                    break;
+                default:
+                    break;
             }
 
             List<DiccionaryData> diccionaryList = new ArrayList<DiccionaryData>();

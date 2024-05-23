@@ -9,12 +9,16 @@ public class UtilsNamedEntities {
 
     private List<String> Topics;
     private List<String> Categories;
+    private List<String> Heuristics;
 
     public UtilsNamedEntities() {
         Topics = new ArrayList<String>();
         Topics = Arrays.asList("POLITICS", "SPORTS", "ECONOMY", "HEALTH", "TECHNOLGY", "CULTURE", "SCIENCE", "ENTERTAINMENT", "OTHER");
         Categories = new ArrayList<String>();
         Categories = Arrays.asList("PERSON", "LOCATION", "ORGANIZATION", "OTHER");
+        Heuristics = new ArrayList<String>();
+        Heuristics = Arrays.asList("CapitalizedWordHeuristic");
+
     }
     
     public List<String> getTopics() {
@@ -25,4 +29,7 @@ public class UtilsNamedEntities {
         return Categories;
     }
     
+    public List<String> getHeuristics() {
+        return Heuristics;
+    }
 }
