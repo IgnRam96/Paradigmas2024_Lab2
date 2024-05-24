@@ -173,20 +173,6 @@ public class UtilsApp {
                 
                 for(NamedEntity entidadNombrada : entidadesNombradas){
                     categorias.get(entidadNombrada.getClass().getSimpleName()).add(entidadNombrada);
-                    // switch(entidadNombrada.getClass().getSimpleName()){
-                    //     case "PERSON":
-                    //         categorias.get("PERSON").add(entidadNombrada);
-                    //         break;
-                    //     case "LOCATION":
-                    //         categorias.get("LOCATION").add(entidadNombrada);
-                    //         break;
-                    //     case "ORGANIZATION":
-                    //         categorias.get("ORGANIZATION").add(entidadNombrada);
-                    //         break;
-                    //     default:
-                    //         categorias.get("OTHER").add(entidadNombrada);
-                    //         break;
-                    // }
                 }
                 
                 for (String cat : utilsNE.getCategories()){
@@ -210,35 +196,6 @@ public class UtilsApp {
                 for(NamedEntity entidadNombrada : entidadesNombradas){
                     for (Integer i = 0; i < entidadNombrada.getTopic().size() ; i++){
                         topics.get(entidadNombrada.getTopic().get(i)).add(entidadNombrada);
-                        // switch(entidadNombrada.getTopic().get(i)){
-                        //     case "POLITICS":
-                        //         topics.get("POLITICS").add(entidadNombrada);
-                        //         break;
-                        //     case "SPORTS":
-                        //         topics.get("SPORTS").add(entidadNombrada);
-                        //         break;
-                        //     case "ECONOMY":
-                        //         topics.get("ECONOMY").add(entidadNombrada);
-                        //         break;
-                        //     case "HEALTH":
-                        //         topics.get("HEALTH").add(entidadNombrada);
-                        //         break;
-                        //     case "TECHNOLOGY":
-                        //         topics.get("TECHNOLOGY").add(entidadNombrada);
-                        //         break;
-                        //     case "CULTURE":
-                        //         topics.get("CULTURE").add(entidadNombrada);
-                        //         break;
-                        //     case "SCIENCE":
-                        //         topics.get("SCIENCE").add(entidadNombrada);
-                        //         break;
-                        //     case "ENTERTAINMENT":
-                        //         topics.get("ENTERTAINMENT").add(entidadNombrada);
-                        //         break;
-                        //     default:
-                        //         topics.get("OTHER").add(entidadNombrada);
-                        //         break;
-                        // }
                     }
                 }
                 for (String topic : utils.getTopics()){
