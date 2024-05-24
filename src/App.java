@@ -21,7 +21,7 @@ public class App {
         }
 
         UserInterface ui = new UserInterface();
-        Config config = ui.handleInput(args);
+        Config config = ui.handleInput(args, feedsDataArray);
         
         run(config, feedsDataArray);
     }
