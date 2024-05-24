@@ -12,7 +12,7 @@ public class UtilsNamedEntities {
 
     public UtilsNamedEntities() {
         Topics = new ArrayList<String>();
-        Topics = Arrays.asList("POLITICS", "SPORTS", "ECONOMY", "HEALTH", "TECHNOLGY", "CULTURE", "SCIENCE", "ENTERTAINMENT", "OTHER");
+        Topics = Arrays.asList("POLITICS", "SPORTS", "ECONOMICS", "HEALTH", "TECHNOLOGY", "CULTURE", "SCIENCE", "ENTERTAINMENT", "OTHER");
         Categories = new ArrayList<String>();
         Categories = Arrays.asList("PERSON", "LOCATION", "ORGANIZATION", "OTHER");
         Heuristics = new ArrayList<String>();

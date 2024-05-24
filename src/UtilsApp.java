@@ -1,6 +1,7 @@
 import java.util.List;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 
 import feed.Article;
@@ -11,7 +12,6 @@ import namedEntities.ORGANIZATION;
 import namedEntities.OTHER;
 import namedEntities.PERSON;
 import namedEntities.UtilsNamedEntities;
-import namedEntities.heuristics.CapitalizedWordHeuristic;
 
 import utils.Config;
 import utils.DiccionaryData;
@@ -102,6 +102,7 @@ public class UtilsApp {
                             break;
                         }
                     }
+                    
                     if(inDictionary){
                         aux = isInListNamedEntity(dictionaryEntry.getLabel(), entidadesNombradas, "ANY");
                         if(!aux.equals(-1) && dictionaryEntry.getCategory().equals(entidadesNombradas.get(aux).getClass().getSimpleName())) {
@@ -109,10 +110,20 @@ public class UtilsApp {
                             break;
                         } else {
                             List<String> topics = new ArrayList<String>();
+                            boolean unknownTopics = false;
+                            for(String topic : dictionaryEntry.getTopics()){
+                                if(listUtils.getTopics().contains(topic)){
+                                    topics.add(topic);
+                                } else {
+                                    unknownTopics = true;
+                                }
+                            }
+                            if(unknownTopics && !topics.contains("OTHER")){
+                                topics.add("OTHER");
+                            }
+                            
                             if(dictionaryEntry.getTopics().equals(null)){
                                 topics.add("OTHER");
-                            } else {
-                                topics = dictionaryEntry.getTopics();
                             }
                             switch(dictionaryEntry.getCategory()){
                                 case "PERSON":
@@ -198,37 +209,36 @@ public class UtilsApp {
                 }
                 for(NamedEntity entidadNombrada : entidadesNombradas){
                     for (Integer i = 0; i < entidadNombrada.getTopic().size() ; i++){
-                        // String topic = entidadNombrada.getTopic().get(i);
-                        // topics.get(topic).add(entidadNombrada);
-                        switch(entidadNombrada.getTopic().get(i)){
-                            case "POLITICS":
-                                topics.get("POLITICS").add(entidadNombrada);
-                                break;
-                            case "SPORTS":
-                                topics.get("SPORTS").add(entidadNombrada);
-                                break;
-                            case "ECONOMY":
-                                topics.get("ECONOMY").add(entidadNombrada);
-                                break;
-                            case "HEALTH":
-                                topics.get("HEALTH").add(entidadNombrada);
-                                break;
-                            case "TECHNOLOGY":
-                                topics.get("TECHNOLOGY").add(entidadNombrada);
-                                break;
-                            case "CULTURE":
-                                topics.get("CULTURE").add(entidadNombrada);
-                                break;
-                            case "SCIENCE":
-                                topics.get("SCIENCE").add(entidadNombrada);
-                                break;
-                            case "ENTERTAINMENT":
-                                topics.get("ENTERTAINMENT").add(entidadNombrada);
-                                break;
-                            default:
-                                topics.get("OTHER").add(entidadNombrada);
-                                break;
-                        }
+                        topics.get(entidadNombrada.getTopic().get(i)).add(entidadNombrada);
+                        // switch(entidadNombrada.getTopic().get(i)){
+                        //     case "POLITICS":
+                        //         topics.get("POLITICS").add(entidadNombrada);
+                        //         break;
+                        //     case "SPORTS":
+                        //         topics.get("SPORTS").add(entidadNombrada);
+                        //         break;
+                        //     case "ECONOMY":
+                        //         topics.get("ECONOMY").add(entidadNombrada);
+                        //         break;
+                        //     case "HEALTH":
+                        //         topics.get("HEALTH").add(entidadNombrada);
+                        //         break;
+                        //     case "TECHNOLOGY":
+                        //         topics.get("TECHNOLOGY").add(entidadNombrada);
+                        //         break;
+                        //     case "CULTURE":
+                        //         topics.get("CULTURE").add(entidadNombrada);
+                        //         break;
+                        //     case "SCIENCE":
+                        //         topics.get("SCIENCE").add(entidadNombrada);
+                        //         break;
+                        //     case "ENTERTAINMENT":
+                        //         topics.get("ENTERTAINMENT").add(entidadNombrada);
+                        //         break;
+                        //     default:
+                        //         topics.get("OTHER").add(entidadNombrada);
+                        //         break;
+                        // }
                     }
                 }
                 for (String topic : utils.getTopics()){
