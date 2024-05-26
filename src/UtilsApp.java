@@ -150,7 +150,7 @@ public class UtilsApp {
                                 default:
                                     if (config.getHeuristic().equals("AcronymHeuristic")){
                                         entidadesNombradas.add(new OTHER(candidato, topics));
-                                    } else { 1
+                                    } else { 
                                         entidadesNombradas.add(new OTHER(dictionaryEntry.getLabel(), topics));
                                     }
                                     break;

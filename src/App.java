@@ -2,6 +2,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.tools.DocumentationTool.Location;
+
 import utils.Config;
 import utils.FeedsData;
 import utils.JSONParser;
@@ -40,8 +42,16 @@ public class App {
 
         List<NamedEntity> entidadesNombradas = new ArrayList<NamedEntity>();
         entidadesNombradas = utilsApp.computedNamedEntities(config, feedsDataArray);
+        // Estrella, añadimos latitud y longitud a las provincias de Argentina  
+        if (entidadesNombradas != null && config.getComputeNamedEntities()) {
+            LatYLong latYLong = new LatYLong();
+            latYLong.extractCandidates(entidadesNombradas);
+        }
+        // Printeamos Stats
         if (entidadesNombradas != null && config.getComputeNamedEntities()) {
             utilsApp.printStats(config, entidadesNombradas);
         }
+
+
     }
 }
