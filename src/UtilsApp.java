@@ -127,16 +127,32 @@ public class UtilsApp {
                             }
                             switch(dictionaryEntry.getCategory()){
                                 case "PERSON":
-                                    entidadesNombradas.add(new PERSON(dictionaryEntry.getLabel(), topics, 0));
+                                    if (config.getHeuristic().equals("AcronymHeuristic")){
+                                        entidadesNombradas.add(new PERSON(candidato, topics, 0));
+                                    } else {
+                                        entidadesNombradas.add(new PERSON(dictionaryEntry.getLabel(), topics, 0));
+                                    }
                                     break;
                                 case "LOCATION":
-                                    entidadesNombradas.add(new LOCATION(dictionaryEntry.getLabel() ,topics, 0, 0));
+                                    if (config.getHeuristic().equals("AcronymHeuristic")){
+                                        entidadesNombradas.add(new LOCATION(candidato, topics, 0,0));
+                                    } else {
+                                        entidadesNombradas.add(new LOCATION(dictionaryEntry.getLabel() ,topics, 0, 0));
+                                    }
                                     break;
                                 case "ORGANIZATION":
-                                    entidadesNombradas.add(new ORGANIZATION(dictionaryEntry.getLabel(), topics, ""));
+                                    if (config.getHeuristic().equals("AcronymHeuristic")){
+                                        entidadesNombradas.add(new ORGANIZATION(candidato, topics, ""));
+                                    } else {
+                                        entidadesNombradas.add(new ORGANIZATION(dictionaryEntry.getLabel(), topics, ""));
+                                    }
                                     break;
                                 default:
-                                    entidadesNombradas.add(new OTHER(dictionaryEntry.getLabel(), topics));
+                                    if (config.getHeuristic().equals("AcronymHeuristic")){
+                                        entidadesNombradas.add(new OTHER(candidato, topics));
+                                    } else { 1
+                                        entidadesNombradas.add(new OTHER(dictionaryEntry.getLabel(), topics));
+                                    }
                                     break;
                             }  
                         }
