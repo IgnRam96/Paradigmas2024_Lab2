@@ -16,7 +16,7 @@ public class UtilsNamedEntities {
         Categories = new ArrayList<String>();
         Categories = Arrays.asList("PERSON", "LOCATION", "ORGANIZATION", "OTHER");
         Heuristics = new ArrayList<String>();
-        Heuristics = Arrays.asList("CapitalizedWordHeuristic");
+        Heuristics = Arrays.asList("CapitalizedWordHeuristic", "AcronymHeuristic", "ProvincesHeuristic");
     }
     
     public List<String> getTopics() {
