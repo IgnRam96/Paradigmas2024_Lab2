@@ -24,13 +24,13 @@ public class App {
 
         UserInterface ui = new UserInterface();
         Config config = ui.handleInput(args, feedsDataArray);
-        
+
         run(config, feedsDataArray);
     }
 
     private static void run(Config config, List<FeedsData> feedsDataArray) {
 
-        if(config.getPrintHelp()){
+        if (config.getPrintHelp()) {
             UtilsApp utilsApp = new UtilsApp();
             utilsApp.printHelp(feedsDataArray);
         } else {
@@ -38,15 +38,14 @@ public class App {
                 System.out.println("No feeds data found");
                 return;
             }
-    
+
             UtilsApp utilsApp = new UtilsApp();
             utilsApp.buildArticles(config, feedsDataArray);
             utilsApp.printArticles(config, feedsDataArray);
-    
-    
+
             List<NamedEntity> entidadesNombradas = new ArrayList<NamedEntity>();
             entidadesNombradas = utilsApp.computedNamedEntities(config, feedsDataArray);
-            // Estrella, añadimos latitud y longitud a las provincias de Argentina  
+            // Estrella, añadimos latitud y longitud a las provincias de Argentina
             if (entidadesNombradas != null && config.getComputeNamedEntities()) {
                 LatYLong latYLong = new LatYLong();
                 latYLong.extractCandidates(entidadesNombradas);

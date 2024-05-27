@@ -1,7 +1,6 @@
 import java.util.List;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.HashMap;
 
 import feed.Article;
@@ -27,13 +26,13 @@ public class UtilsApp {
         allArticles = new ArrayList<>();
     }
 
-    public void buildArticles(Config config, List<FeedsData> feedsDataArray){
+    public void buildArticles(Config config, List<FeedsData> feedsDataArray) {
         System.out.println("Printing feed(s) ");
         Boolean found = false;
-        for (FeedsData feedData : feedsDataArray){
+        for (FeedsData feedData : feedsDataArray) {
             for (Integer i = 0; i < config.getFeedKey().size(); i++) {
                 if (feedData.getLabel().equals(config.getFeedKey().get(i))) {
-                        System.out.println("Fetching feed " + feedData.getLabel() + "\n");
+                    System.out.println("Fetching feed " + feedData.getLabel() + "\n");
                     try {
                         String feedXML = feed.FeedParser.fetchFeed(feedData.getUrl());
                         List<Article> articles = feed.FeedParser.parseXML(feedXML);
@@ -50,33 +49,33 @@ public class UtilsApp {
         }
     }
 
-    public void printArticles(Config config, List<FeedsData> feedsDataArray){
+    public void printArticles(Config config, List<FeedsData> feedsDataArray) {
         if (config.getPrintFeed()) {
-            for(Article article : allArticles){
+            for (Article article : allArticles) {
                 article.print();
             }
         }
     }
 
-    public List<NamedEntity> computedNamedEntities(Config config, List<FeedsData> feedsDataArray){
+    public List<NamedEntity> computedNamedEntities(Config config, List<FeedsData> feedsDataArray) {
         List<NamedEntity> entidadesNombradas = new ArrayList<NamedEntity>();
-        
+
         if (config.getComputeNamedEntities()) {
             UtilsNamedEntities listUtils = new UtilsNamedEntities();
 
             List<String> candidatos = new ArrayList<String>();
-            if(listUtils.getHeuristics().contains(config.getHeuristic())){
+            if (listUtils.getHeuristics().contains(config.getHeuristic())) {
                 int index = listUtils.getHeuristics().indexOf(config.getHeuristic());
                 String classPath = "namedEntities.heuristics." + listUtils.getHeuristics().get(index);
-                try{
+                try {
                     Class<?> clazz = Class.forName(classPath);
-                    for(Article article : allArticles){
+                    for (Article article : allArticles) {
                         Object instance = clazz.getDeclaredConstructor().newInstance();
                         Method heuristicMethod = clazz.getMethod("extractCandidates", String.class);
                         String Concatenado = article.getTitle() + article.getDescription();
                         Object result = heuristicMethod.invoke(instance, Concatenado);
-                        if(result instanceof List<?>){
-                            candidatos.addAll((List<String>)result);
+                        if (result instanceof List<?>) {
+                            candidatos.addAll((List<String>) result);
                         }
                     }
                 } catch (Exception e) {
@@ -91,77 +90,79 @@ public class UtilsApp {
                 e.printStackTrace();
             }
 
-            for(String candidato : candidatos){
+            for (String candidato : candidatos) {
                 Integer aux;
                 Boolean inDictionary = false;
-                for(DiccionaryData dictionaryEntry : diccionaryList){
+                for (DiccionaryData dictionaryEntry : diccionaryList) {
                     List<String> keywords = dictionaryEntry.getKeywords();
-                    for(String keyword : keywords){
-                        if(keyword.equals(candidato)){
+                    for (String keyword : keywords) {
+                        if (keyword.equals(candidato)) {
                             inDictionary = true;
                             break;
                         }
                     }
-                    
-                    if(inDictionary){
+
+                    if (inDictionary) {
                         aux = isInListNamedEntity(dictionaryEntry.getLabel(), entidadesNombradas, "ANY");
-                        if(!aux.equals(-1) && dictionaryEntry.getCategory().equals(entidadesNombradas.get(aux).getClass().getSimpleName())) {
+                        if (!aux.equals(-1) && dictionaryEntry.getCategory()
+                                .equals(entidadesNombradas.get(aux).getClass().getSimpleName())) {
                             entidadesNombradas.get(aux).addAmount();
                             break;
                         } else {
                             List<String> topics = new ArrayList<String>();
                             boolean unknownTopics = false;
-                            for(String topic : dictionaryEntry.getTopics()){
-                                if(listUtils.getTopics().contains(topic)){
+                            for (String topic : dictionaryEntry.getTopics()) {
+                                if (listUtils.getTopics().contains(topic)) {
                                     topics.add(topic);
                                 } else {
                                     unknownTopics = true;
                                 }
                             }
-                            if(unknownTopics && !topics.contains("OTHER")){
+                            if (unknownTopics && !topics.contains("OTHER")) {
                                 topics.add("OTHER");
                             }
-                            
-                            if(dictionaryEntry.getTopics().equals(null)){
+
+                            if (dictionaryEntry.getTopics().equals(null)) {
                                 topics.add("OTHER");
                             }
-                            switch(dictionaryEntry.getCategory()){
+                            switch (dictionaryEntry.getCategory()) {
                                 case "PERSON":
-                                    if (config.getHeuristic().equals("AcronymHeuristic")){
+                                    if (config.getHeuristic().equals("AcronymHeuristic")) {
                                         entidadesNombradas.add(new PERSON(candidato, topics, 0));
                                     } else {
                                         entidadesNombradas.add(new PERSON(dictionaryEntry.getLabel(), topics, 0));
                                     }
                                     break;
                                 case "LOCATION":
-                                    if (config.getHeuristic().equals("AcronymHeuristic")){
-                                        entidadesNombradas.add(new LOCATION(candidato, topics, 0,0));
+                                    if (config.getHeuristic().equals("AcronymHeuristic")) {
+                                        entidadesNombradas.add(new LOCATION(candidato, topics, 0, 0));
                                     } else {
-                                        entidadesNombradas.add(new LOCATION(dictionaryEntry.getLabel() ,topics, 0, 0));
+                                        entidadesNombradas.add(new LOCATION(dictionaryEntry.getLabel(), topics, 0, 0));
                                     }
                                     break;
                                 case "ORGANIZATION":
-                                    if (config.getHeuristic().equals("AcronymHeuristic")){
+                                    if (config.getHeuristic().equals("AcronymHeuristic")) {
                                         entidadesNombradas.add(new ORGANIZATION(candidato, topics, ""));
                                     } else {
-                                        entidadesNombradas.add(new ORGANIZATION(dictionaryEntry.getLabel(), topics, ""));
+                                        entidadesNombradas
+                                                .add(new ORGANIZATION(dictionaryEntry.getLabel(), topics, ""));
                                     }
                                     break;
                                 default:
-                                    if (config.getHeuristic().equals("AcronymHeuristic")){
+                                    if (config.getHeuristic().equals("AcronymHeuristic")) {
                                         entidadesNombradas.add(new OTHER(candidato, topics));
-                                    } else { 
+                                    } else {
                                         entidadesNombradas.add(new OTHER(dictionaryEntry.getLabel(), topics));
                                     }
                                     break;
-                            }  
+                            }
                         }
                         break;
                     }
                 }
-                if(!inDictionary){
+                if (!inDictionary) {
                     aux = isInListNamedEntity(candidato, entidadesNombradas, "OTHER");
-                    if(aux.equals(-1)){
+                    if (aux.equals(-1)) {
                         entidadesNombradas.add(new OTHER(candidato, List.of("OTHER")));
                     } else {
                         entidadesNombradas.get(aux).addAmount();
@@ -173,61 +174,62 @@ public class UtilsApp {
         return entidadesNombradas;
     }
 
-    public void printStats(Config config, List<NamedEntity> entidadesNombradas){
-        if (config.getStatsFormat() != null) { 
+    public void printStats(Config config, List<NamedEntity> entidadesNombradas) {
+        if (config.getStatsFormat() != null) {
             if (config.getStatsFormat().equals("cat")) {
                 System.out.println("-".repeat(80));
                 System.out.println("Stats format: " + config.getStatsFormat() + "\n");
-        
+
                 UtilsNamedEntities utilsNE = new UtilsNamedEntities();
-                HashMap<String,List<NamedEntity>> categorias = new HashMap<String,List<NamedEntity>>();
-                
-                for (String cat : utilsNE.getCategories()){
+                HashMap<String, List<NamedEntity>> categorias = new HashMap<String, List<NamedEntity>>();
+
+                for (String cat : utilsNE.getCategories()) {
                     List<NamedEntity> list = new ArrayList<NamedEntity>();
                     categorias.put(cat, list);
                 }
-                
-                for(NamedEntity entidadNombrada : entidadesNombradas){
+
+                for (NamedEntity entidadNombrada : entidadesNombradas) {
                     categorias.get(entidadNombrada.getClass().getSimpleName()).add(entidadNombrada);
                 }
-                
-                for (String cat : utilsNE.getCategories()){
+
+                for (String cat : utilsNE.getCategories()) {
                     System.out.println("Category: " + cat);
-                    for(NamedEntity entidadNombrada : categorias.get(cat)){
+                    for (NamedEntity entidadNombrada : categorias.get(cat)) {
                         entidadNombrada.print();
                     }
                     System.out.println("-".repeat(80));
-                }    
+                }
             } else if (config.getStatsFormat().equals("topic")) {
                 System.out.println("-".repeat(80));
                 System.out.println("Stats format: " + config.getStatsFormat() + "\n");
-                
+
                 UtilsNamedEntities utils = new UtilsNamedEntities();
-                HashMap<String,List<NamedEntity>> topics = new HashMap<String,List<NamedEntity>>();
-                
-                for (String topic : utils.getTopics()){
+                HashMap<String, List<NamedEntity>> topics = new HashMap<String, List<NamedEntity>>();
+
+                for (String topic : utils.getTopics()) {
                     List<NamedEntity> lista = new ArrayList<NamedEntity>();
                     topics.put(topic, lista);
                 }
-                for(NamedEntity entidadNombrada : entidadesNombradas){
-                    for (Integer i = 0; i < entidadNombrada.getTopic().size() ; i++){
+                for (NamedEntity entidadNombrada : entidadesNombradas) {
+                    for (Integer i = 0; i < entidadNombrada.getTopic().size(); i++) {
                         topics.get(entidadNombrada.getTopic().get(i)).add(entidadNombrada);
                     }
                 }
-                for (String topic : utils.getTopics()){
+                for (String topic : utils.getTopics()) {
                     System.out.println("Topic: " + topic);
-                    for(NamedEntity entidadNombrada : topics.get(topic)){
+                    for (NamedEntity entidadNombrada : topics.get(topic)) {
                         entidadNombrada.print();
                     }
                     System.out.println("-".repeat(80));
-                } 
-            } 
+                }
+            }
         }
     }
 
-    private static Integer isInListNamedEntity(String id, List<NamedEntity> namedEntities, String cat){
-        for(NamedEntity namedEntity : namedEntities){
-            if(namedEntity.getId().equals(id) && (namedEntity.getClass().getSimpleName().equals(cat) || cat.equals("ANY"))){
+    private static Integer isInListNamedEntity(String id, List<NamedEntity> namedEntities, String cat) {
+        for (NamedEntity namedEntity : namedEntities) {
+            if (namedEntity.getId().equals(id)
+                    && (namedEntity.getClass().getSimpleName().equals(cat) || cat.equals("ANY"))) {
                 return namedEntities.indexOf(namedEntity);
             }
         }
@@ -267,13 +269,13 @@ public class UtilsApp {
         System.out.println("                                       _\"AcronymHeuristic\": search named entities");
 
         System.out.println("                                       based on acronyms");
-        
+
         System.out.println("                                       _\"ProvincesHeuristic\": search named");
 
         System.out.println("                                       entities that are provinces from");
 
         System.out.println("                                       Argentina");
-        
+
         System.out.println("                                       _\"ModifiedCapitalizedHeuristic\": small");
 
         System.out.println("                                       variaton of CapitalizedWordHeuristic");

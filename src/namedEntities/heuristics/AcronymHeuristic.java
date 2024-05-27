@@ -15,7 +15,6 @@ public class AcronymHeuristic {
         text = text.replaceAll("\\p{M}", "");
         Pattern pattern = Pattern.compile("\\b(?:[A-Z]\\.?){2,}\\b");
 
-
         Matcher matcher = pattern.matcher(text);
 
         while (matcher.find()) {

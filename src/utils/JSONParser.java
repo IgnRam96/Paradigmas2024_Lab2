@@ -8,7 +8,7 @@ import java.util.List;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-    
+
 public class JSONParser {
 
     static public List<FeedsData> parseJsonFeedsData(String jsonFilePath) throws IOException {
@@ -24,7 +24,7 @@ public class JSONParser {
             feedsList.add(new FeedsData(label, url, type));
         }
         return feedsList;
-    }  
+    }
 
     static public List<DiccionaryData> parseJsonDiccionaryData(String jsonFilePath) throws IOException {
         String jsonData = new String(Files.readAllBytes(Paths.get(jsonFilePath)));
@@ -47,7 +47,7 @@ public class JSONParser {
             }
             diccionaryList.add(new DiccionaryData(label, category, topics, keywords));
         }
-        
+
         return diccionaryList;
     }
 }

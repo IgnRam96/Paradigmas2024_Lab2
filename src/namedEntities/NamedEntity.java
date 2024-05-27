@@ -9,19 +9,19 @@ public class NamedEntity {
     protected String id;
     protected int amount;
     private List<String> Topic;
-    
+
     public NamedEntity(String id, List<String> List) {
         this.id = id;
         amount = 1;
         Topic = new ArrayList<String>();
         Topic.addAll(List);
     }
-    
-    public String getId(){
+
+    public String getId() {
         return id;
     }
 
-    public Integer getAmount(){
+    public Integer getAmount() {
         return amount;
     }
 
@@ -29,11 +29,11 @@ public class NamedEntity {
         return Topic;
     }
 
-    public void addAmount(){
+    public void addAmount() {
         amount++;
     }
 
-    public void print(){
+    public void print() {
         System.out.println("\t" + id + "(" + amount + ")");
     }
 }

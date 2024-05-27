@@ -15,11 +15,10 @@ import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
 
-
 public class LatYLong {
     public void extractCandidates(List<NamedEntity> namedEntitites) {
         List<LOCATION> candidates = new ArrayList<>();
-        
+
         for (NamedEntity namedEntity : namedEntitites) {
             if (namedEntity.getClass().equals(LOCATION.class)) {
                 candidates.add((LOCATION) namedEntity);
@@ -36,16 +35,18 @@ public class LatYLong {
         namedEntitites.addAll(provincesCandidates);
     }
 
-    public static List<LOCATION> fetchApiData(List<LOCATION> candidates) throws MalformedURLException, IOException, Exception {
+    public static List<LOCATION> fetchApiData(List<LOCATION> candidates)
+            throws MalformedURLException, IOException, Exception {
 
         URL url = new URL("https://apis.datos.gob.ar/georef/api/provincias");
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
 
         connection.setRequestMethod("GET");
         connection.setRequestProperty("Content-Type", "application/json");
-        
-        // Si todos los grupos usan el mismo user-agent, el servidor puede bloquear las solicitudes.
-        //connection.setRequestProperty("User-agent", "lab_paradigmas");
+
+        // Si todos los grupos usan el mismo user-agent, el servidor puede bloquear las
+        // solicitudes.
+        // connection.setRequestProperty("User-agent", "lab_paradigmas");
         // Si es pagina 12 usar el de arriba
         connection.setRequestProperty("Grupo29", "lab_paradigmas");
         connection.setConnectTimeout(5000);
@@ -71,7 +72,7 @@ public class LatYLong {
                 String province = provinceObject.getString("nombre");
                 JSONObject centroideObject = provinceObject.getJSONObject("centroide");
                 float lon = centroideObject.getFloat("lon");
-                float lat = centroideObject.getFloat("lat"); 
+                float lat = centroideObject.getFloat("lat");
                 LOCATION location = new LOCATION(province, Arrays.asList("OTHER"), lat, lon);
                 provinceList.add(location);
             }

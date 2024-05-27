@@ -2,7 +2,7 @@ package namedEntities;
 
 import java.util.List;
 
-public class ORGANIZATION extends NamedEntity{
+public class ORGANIZATION extends NamedEntity {
     private String country;
 
     public ORGANIZATION(String id, List<String> List, String country) {
@@ -10,11 +10,11 @@ public class ORGANIZATION extends NamedEntity{
         this.country = country;
     }
 
-    public String getCountry(){
+    public String getCountry() {
         return country;
     }
 
-    public void print(){
+    public void print() {
         System.out.println("\t" + id + " (" + amount + ")" + ", located in" + country);
     }
 }

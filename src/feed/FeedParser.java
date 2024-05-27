@@ -9,7 +9,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
- 
+
 //Librerias para parsear XML
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -42,7 +42,8 @@ public class FeedParser {
                     String link = eElement.getElementsByTagName("link").item(0).getTextContent();
                     String description = eElement.getElementsByTagName("description").item(0).getTextContent();
                     String pubDate = eElement.getElementsByTagName("pubDate").item(0).getTextContent();
-                    // Asume que Article es una clase con un constructor que acepta título, enlace y descripción
+                    // Asume que Article es una clase con un constructor que acepta título, enlace y
+                    // descripción
                     Article article = new Article(title, description, link, pubDate);
                     articles.add(article);
                 }
@@ -60,9 +61,10 @@ public class FeedParser {
 
         connection.setRequestMethod("GET");
         connection.setRequestProperty("Content-Type", "application/json");
-        
-        // Si todos los grupos usan el mismo user-agent, el servidor puede bloquear las solicitudes.
-        //connection.setRequestProperty("User-agent", "lab_paradigmas");
+
+        // Si todos los grupos usan el mismo user-agent, el servidor puede bloquear las
+        // solicitudes.
+        // connection.setRequestProperty("User-agent", "lab_paradigmas");
         // Si es pagina 12 usar el de arriba
         connection.setRequestProperty("Grupo29", "lab_paradigmas");
         connection.setConnectTimeout(5000);

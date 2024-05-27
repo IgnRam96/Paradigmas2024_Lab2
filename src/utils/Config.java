@@ -10,7 +10,8 @@ public class Config {
     private String heuristic;
     private String statsFormat;
 
-    public Config(boolean printFeed, boolean computeNamedEntities, boolean printHelp, List<String> feedKey, String heuristic, String statsFormat) {
+    public Config(boolean printFeed, boolean computeNamedEntities, boolean printHelp, List<String> feedKey,
+            String heuristic, String statsFormat) {
         this.printFeed = printFeed;
         this.computeNamedEntities = computeNamedEntities;
         this.printHelp = printHelp;

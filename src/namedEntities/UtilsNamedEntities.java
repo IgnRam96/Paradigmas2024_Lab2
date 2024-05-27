@@ -12,13 +12,15 @@ public class UtilsNamedEntities {
 
     public UtilsNamedEntities() {
         Topics = new ArrayList<String>();
-        Topics = Arrays.asList("POLITICS", "SPORTS", "ECONOMICS", "HEALTH", "TECHNOLOGY", "CULTURE", "SCIENCE", "ENTERTAINMENT", "OTHER");
+        Topics = Arrays.asList("POLITICS", "SPORTS", "ECONOMICS", "HEALTH", "TECHNOLOGY", "CULTURE", "SCIENCE",
+                "ENTERTAINMENT", "OTHER");
         Categories = new ArrayList<String>();
         Categories = Arrays.asList("PERSON", "LOCATION", "ORGANIZATION", "OTHER");
         Heuristics = new ArrayList<String>();
-        Heuristics = Arrays.asList("CapitalizedWordHeuristic", "AcronymHeuristic", "ProvincesHeuristic", "ModifiedCapitalizedHeuristic");
+        Heuristics = Arrays.asList("CapitalizedWordHeuristic", "AcronymHeuristic", "ProvincesHeuristic",
+                "ModifiedCapitalizedHeuristic");
     }
-    
+
     public List<String> getTopics() {
         return Topics;
     }
@@ -26,7 +28,7 @@ public class UtilsNamedEntities {
     public List<String> getCategories() {
         return Categories;
     }
-    
+
     public List<String> getHeuristics() {
         return Heuristics;
     }

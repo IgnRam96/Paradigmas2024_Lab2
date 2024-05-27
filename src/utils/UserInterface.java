@@ -34,9 +34,10 @@ public class UserInterface {
                             optionDict.put(option.getName(), args[i + 1]);
                             if (option.getName().equals("-f")) {
                                 for (FeedsData feed : feedsDataArray) {
-                                    for (Integer j = i+2; j < args.length && !args[j].startsWith("-"); j++) {
+                                    for (Integer j = i + 2; j < args.length && !args[j].startsWith("-"); j++) {
                                         if (feed.getLabel().equals(args[j])) {
-                                            optionDict.put(option.getName(), optionDict.get(option.getName()) + "," + args[j]);
+                                            optionDict.put(option.getName(),
+                                                    optionDict.get(option.getName()) + "," + args[j]);
                                         }
                                     }
                                 }
@@ -46,12 +47,13 @@ public class UserInterface {
                             if (option.getName().equals("-sf")) {
                                 optionDict.put(option.getName(), "cat");
 
-                            } else if (option.getName().equals("-ne")){
+                            } else if (option.getName().equals("-ne")) {
                                 optionDict.put(option.getName(), null);
 
                             } else if (option.getName().equals("-f")) {
                                 for (FeedsData feed : feedsDataArray) {
-                                    optionDict.put(option.getName(), optionDict.get(option.getName()) + "," + feed.getLabel());
+                                    optionDict.put(option.getName(),
+                                            optionDict.get(option.getName()) + "," + feed.getLabel());
                                 }
                             } else {
                                 System.out.println("Invalid inputs");
@@ -66,31 +68,31 @@ public class UserInterface {
         Boolean printFeed = optionDict.containsKey("-pf");
         Boolean computeNamedEntities = optionDict.containsKey("-ne");
         Boolean printHelp = optionDict.containsKey("-h");
-        
+
         String heuristic = optionDict.get("-ne");
-        
+
         List<String> feedKey = new ArrayList<>();
         String[] separateFeeds = optionDict.get("-f").split(",");
-        for (String feed : separateFeeds){
+        for (String feed : separateFeeds) {
             feedKey.add(feed);
         }
 
         String sf = optionDict.get("-sf");
-        
+
         UtilsNamedEntities listUtils = new UtilsNamedEntities();
-        if (computeNamedEntities){
+        if (computeNamedEntities) {
             if (heuristic == null || !listUtils.getHeuristics().contains(heuristic)) {
                 computeNamedEntities = false;
                 printFeed = true;
             }
         }
-        
-        if (optionDict.containsKey("-sf")){
+
+        if (optionDict.containsKey("-sf")) {
             if (sf == null) {
                 return new Config(printFeed, computeNamedEntities, printHelp, feedKey, heuristic, "cat");
-            } else if ((sf.equals("cat"))){
+            } else if ((sf.equals("cat"))) {
                 return new Config(printFeed, computeNamedEntities, printHelp, feedKey, heuristic, "cat");
-            } else if (sf.equals("topic")){
+            } else if (sf.equals("topic")) {
                 return new Config(printFeed, computeNamedEntities, printHelp, feedKey, heuristic, "topic");
             } else {
                 System.out.println("Invalid inputs");

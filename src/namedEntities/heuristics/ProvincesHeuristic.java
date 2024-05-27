@@ -12,15 +12,13 @@ import java.util.regex.Pattern;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-
-
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
 
 public class ProvincesHeuristic {
 
-        public List<String> extractCandidates(String text) {
+    public List<String> extractCandidates(String text) {
         List<String> candidates = new ArrayList<>();
 
         text = Normalizer.normalize(text, Normalizer.Form.NFD);
@@ -44,16 +42,18 @@ public class ProvincesHeuristic {
         return provincesCandidates;
     }
 
-    public static List<String> fetchApiData(List<String> candidates) throws MalformedURLException, IOException, Exception {
+    public static List<String> fetchApiData(List<String> candidates)
+            throws MalformedURLException, IOException, Exception {
 
         URL url = new URL("https://apis.datos.gob.ar/georef/api/provincias");
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
 
         connection.setRequestMethod("GET");
         connection.setRequestProperty("Content-Type", "application/json");
-        
-        // Si todos los grupos usan el mismo user-agent, el servidor puede bloquear las solicitudes.
-        //connection.setRequestProperty("User-agent", "lab_paradigmas");
+
+        // Si todos los grupos usan el mismo user-agent, el servidor puede bloquear las
+        // solicitudes.
+        // connection.setRequestProperty("User-agent", "lab_paradigmas");
         // Si es pagina 12 usar el de arriba
         connection.setRequestProperty("Grupo29", "lab_paradigmas");
         connection.setConnectTimeout(5000);
