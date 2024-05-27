@@ -65,6 +65,7 @@ public class UserInterface {
 
         Boolean printFeed = optionDict.containsKey("-pf");
         Boolean computeNamedEntities = optionDict.containsKey("-ne");
+        Boolean printHelp = optionDict.containsKey("-h");
         
         String heuristic = optionDict.get("-ne");
         
@@ -86,18 +87,18 @@ public class UserInterface {
         
         if (optionDict.containsKey("-sf")){
             if (sf == null) {
-                return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "cat");
+                return new Config(printFeed, computeNamedEntities, printHelp, feedKey, heuristic, "cat");
             } else if ((sf.equals("cat"))){
-                return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "cat");
+                return new Config(printFeed, computeNamedEntities, printHelp, feedKey, heuristic, "cat");
             } else if (sf.equals("topic")){
-                return new Config(printFeed, computeNamedEntities, feedKey, heuristic, "topic");
+                return new Config(printFeed, computeNamedEntities, printHelp, feedKey, heuristic, "topic");
             } else {
                 System.out.println("Invalid inputs");
                 System.exit(1);
                 return null;
             }
         } else {
-            return new Config(printFeed, computeNamedEntities, feedKey, heuristic, null);
+            return new Config(printFeed, computeNamedEntities, printHelp, feedKey, heuristic, null);
         }
 
     }

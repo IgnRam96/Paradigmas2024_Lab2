@@ -30,28 +30,31 @@ public class App {
 
     private static void run(Config config, List<FeedsData> feedsDataArray) {
 
-        if (feedsDataArray == null || feedsDataArray.size() == 0) {
-            System.out.println("No feeds data found");
-            return;
+        if(config.getPrintHelp()){
+            UtilsApp utilsApp = new UtilsApp();
+            utilsApp.printHelp(feedsDataArray);
+        } else {
+            if (feedsDataArray == null || feedsDataArray.size() == 0) {
+                System.out.println("No feeds data found");
+                return;
+            }
+    
+            UtilsApp utilsApp = new UtilsApp();
+            utilsApp.buildArticles(config, feedsDataArray);
+            utilsApp.printArticles(config, feedsDataArray);
+    
+    
+            List<NamedEntity> entidadesNombradas = new ArrayList<NamedEntity>();
+            entidadesNombradas = utilsApp.computedNamedEntities(config, feedsDataArray);
+            // Estrella, añadimos latitud y longitud a las provincias de Argentina  
+            if (entidadesNombradas != null && config.getComputeNamedEntities()) {
+                LatYLong latYLong = new LatYLong();
+                latYLong.extractCandidates(entidadesNombradas);
+            }
+            // Printeamos Stats
+            if (entidadesNombradas != null && config.getComputeNamedEntities()) {
+                utilsApp.printStats(config, entidadesNombradas);
+            }
         }
-
-        UtilsApp utilsApp = new UtilsApp();
-        utilsApp.buildArticles(config, feedsDataArray);
-        utilsApp.printArticles(config, feedsDataArray);
-
-
-        List<NamedEntity> entidadesNombradas = new ArrayList<NamedEntity>();
-        entidadesNombradas = utilsApp.computedNamedEntities(config, feedsDataArray);
-        // Estrella, añadimos latitud y longitud a las provincias de Argentina  
-        if (entidadesNombradas != null && config.getComputeNamedEntities()) {
-            LatYLong latYLong = new LatYLong();
-            latYLong.extractCandidates(entidadesNombradas);
-        }
-        // Printeamos Stats
-        if (entidadesNombradas != null && config.getComputeNamedEntities()) {
-            utilsApp.printStats(config, entidadesNombradas);
-        }
-
-
     }
 }
